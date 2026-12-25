@@ -31,10 +31,11 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     offset: ["start start", "end end"],
   });
 
-  const lidRotate = useTransform(scrollYProgress, [0.06, 0.3], [0, -52]);
+  const phone = typeof window !== "undefined" && window.innerWidth < 860;
+  const lidLift = useTransform(scrollYProgress, [0.06, 0.3], [0, phone ? -54 : -52]);
   const lockRotate = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -9, 0]);
   const lockY = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -4, 0]);
-  const interiorOpacity = useTransform(scrollYProgress, [0.12, 0.28, 0.9, 1], [0, 1, 1, 0]);
+  const interiorOpacity = useTransform(scrollYProgress, [0.08, 0.2, 0.9, 1], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const heroFade = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
   const [frontId, setFrontId] = useState<string | null>(null);
@@ -116,12 +117,11 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
                   ))
                 )}
               </div>
-              <motion.div className="chest-lid" style={{ rotateX: lidRotate }}>
+              <motion.div className="chest-lid" style={{ y: lidLift }}>
                 <div className="chest-lid-front">
                   <span className="chest-handle" aria-hidden="true" />
                   <ChestFolkLid />
                 </div>
-                <div className="chest-lid-under" />
               </motion.div>
               <span className="chest-foot chest-foot-left" />
               <span className="chest-foot chest-foot-right" />
@@ -258,7 +258,7 @@ function rainbowPlace(index: number, total: number, phone: boolean) {
   const jitterR = (scatter(index, 3) - 0.5) * 16;
   return {
     x: (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX,
-    y: (phone ? -198 : -214) - arc * rise + jitterY,
+    y: (phone ? -214 : -236) - arc * rise + jitterY,
     rotate: (t - 0.5) * 28 + jitterR,
     spin: (scatter(index, 4) - 0.5) * 36,
   };
@@ -301,7 +301,7 @@ function FabricSquare({
   const shown = Math.min(start + 0.05, end);
   const hide = Math.max(0.92, shown + 0.02);
   const gone = hide + 0.07;
-  const y = useTransform(progress, [start, end], [48, place.y]);
+  const y = useTransform(progress, [start, end], [phone ? 2 : 4, place.y]);
   const x = useTransform(progress, [start, end], [0, place.x]);
   const rotate = useTransform(progress, [start, end], [place.spin, place.rotate]);
   const scale = useTransform(progress, [start, end], [0.72, 1]);
