@@ -1,0 +1,8 @@
+[build]
+builder = "nixpacks"
+buildCommand = "chmod +x api/mvnw && cd api && ./mvnw -DskipTests package"
+
+[deploy]
+startCommand = "java -jar api/target/api-0.0.1-SNAPSHOT.jar"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120

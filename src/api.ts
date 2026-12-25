@@ -1,7 +1,9 @@
 import type { CanvasItem, Chest, Fabric, Pattern, Project } from "./types";
 
+const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(`${apiBase}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",

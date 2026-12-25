@@ -2,6 +2,7 @@ node_modules
 dist
 .DS_Store
 *.local
+.env
 *.tsbuildinfo
 api/target
 api/data

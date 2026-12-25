@@ -15,3 +15,18 @@ npm run dev
 Then open http://127.0.0.1:5173/
 
 The API listens on http://127.0.0.1:8080 and reads `SUPABASE_DB_URL`, `SUPABASE_DB_USER`, and `SUPABASE_DB_PASSWORD` from `api/.env`. Vite proxies `/api` to that server. Tests still use an in-memory H2 database.
+
+## Vercel and Railway
+
+Vercel serves the screens. Railway runs the API.
+
+On Railway, set:
+
+- `SUPABASE_DB_URL` to the Supabase session pooler JDBC URL
+- `SUPABASE_DB_USER`
+- `SUPABASE_DB_PASSWORD`
+- `CORS_ORIGINS` to `https://hope-chest.vercel.app`
+
+Railway sets `PORT`. After deploy, `https://YOUR-RAILWAY-DOMAIN/api/health` should say `ok`.
+
+On Vercel, set `VITE_API_URL` to that Railway public URL, with no trailing slash, then redeploy. The site calls the Railway API directly.
