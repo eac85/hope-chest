@@ -36,8 +36,8 @@ export function SectionTitle({ children }: { children: string }) {
     <h2 className="section-title">
       <VariableFontHoverByLetter
         label={children}
-        fromFontVariationSettings="'wght' 500, 'opsz' 36"
-        toFontVariationSettings="'wght' 700, 'opsz' 72"
+        fromFontVariationSettings="'wght' 600"
+        toFontVariationSettings="'wght' 800"
         staggerDuration={0.02}
         className="section-title-hover"
       />

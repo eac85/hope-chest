@@ -1,11 +1,8 @@
 import { memo } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import chest from "../assets/art/chest.svg";
-import wordmark from "../assets/art/wordmark.svg";
 import AnimatedGradient from "../components/fancy/background/animated-gradient-with-svg";
 import Float from "../components/fancy/blocks/float";
-import GooeySvgFilter from "../components/fancy/filter/gooey-svg-filter";
 import LetterSwapForward from "../components/fancy/text/letter-swap-forward-anim";
 import ScrambleHover from "../components/fancy/text/scramble-hover";
 import CenterUnderline from "../components/fancy/text/underline-center";
@@ -33,8 +30,8 @@ const FancyBackdrop = memo(function FancyBackdrop() {
   return (
     <div className="fancy-bg" aria-hidden="true">
       <AnimatedGradient
-        colors={["#e7c98a55", "#7e3b3633", "#47617033", "#c45a3a2e"]}
-        speed={22}
+        colors={["#c99a4e88", "#7e3b3688", "#47617088", "#944b3566", "#d27a5c55"]}
+        speed={14}
         blur="heavy"
       />
     </div>
@@ -80,22 +77,17 @@ export default function FancyApp() {
   return (
     <div className="app fancy">
       <FancyBackdrop />
-      <GooeySvgFilter id="hope-chest-goo" strength={5} />
       <header className="topbar">
         <NavLink to="/" className="brand">
           <Float
-            speed={0.28}
-            amplitude={[0, 3, 0]}
-            rotationRange={[0, 0, 1.2]}
+            speed={0.32}
+            amplitude={[0, 4, 0]}
+            rotationRange={[0, 0, 2]}
             className="brand-float"
           >
-            <img className="brand-chest" src={chest} alt="" />
+            <span className="fancy-mark" aria-hidden="true" />
           </Float>
-          <img className="brand-word" src={wordmark} alt="Hope Chest" />
-          <span className="brand-stitches" aria-hidden="true">
-            <span className="brand-stitch" />
-            <span className="brand-stitch" />
-          </span>
+          <span className="fancy-word">Hope Chest</span>
         </NavLink>
         <nav className="nav-desktop">
           {LINKS.map((link) => (
