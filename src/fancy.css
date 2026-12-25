@@ -31,6 +31,14 @@ html.fancy-look body {
     radial-gradient(#c99a4e33 1px, transparent 1.2px);
   background-size: 22px 22px;
   color: #2a1814;
+  text-transform: lowercase;
+}
+
+html.fancy-look input,
+html.fancy-look textarea,
+html.fancy-look select,
+html.fancy-look button {
+  text-transform: lowercase;
 }
 
 .fancy {

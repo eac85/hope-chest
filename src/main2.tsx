@@ -7,6 +7,8 @@ import { StoreProvider } from "./store";
 import "./index.css";
 import "./fancy.css";
 
+document.title = "hope chest";
+
 if (window.location.pathname.endsWith("/index2.html") || window.location.pathname === "/index2.html") {
   window.location.replace(`/index2${window.location.search}${window.location.hash}`);
 } else {
