@@ -104,6 +104,18 @@ html.fancy-look body {
   display: inline-flex;
 }
 
+.fancy-nav-hover,
+.fancy-nav-hover .letter {
+  font-family: "Space Grotesk", sans-serif;
+  font-variation-settings: "wght" 400;
+  font-weight: 400;
+}
+
+.fancy .nav-desktop .fancy-nav-label,
+.fancy .nav-phone .fancy-nav-hover {
+  font-family: "Space Grotesk", sans-serif;
+}
+
 .fancy [data-slot="card-description"],
 .fancy .fabric-yards,
 .fancy .facts,

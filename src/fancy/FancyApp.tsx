@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Float from "../components/fancy/blocks/float";
-import LetterSwapForward from "../components/fancy/text/letter-swap-forward-anim";
 import ScrambleHover from "../components/fancy/text/scramble-hover";
 import CenterUnderline from "../components/fancy/text/underline-center";
+import VariableFontHoverByLetter from "../components/fancy/text/variable-font-hover-by-letter";
 import { Button } from "../components/ui/button";
 import { usePrefersReducedMotion } from "../look";
 import { BoardPage } from "../pages/BoardPage";
@@ -27,10 +27,14 @@ const LINKS = [
 function NavLabel({ label, reduced }: { label: string; reduced: boolean }) {
   if (reduced) return label;
   return (
-    <LetterSwapForward
+    <VariableFontHoverByLetter
       label={label}
-      staggerDuration={0.018}
-      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+      fromFontVariationSettings="'wght' 400"
+      toFontVariationSettings="'wght' 700"
+      staggerDuration={0.025}
+      staggerFrom="first"
+      transition={{ type: "spring", stiffness: 280, damping: 24 }}
+      className="fancy-nav-hover"
     />
   );
 }
@@ -133,7 +137,7 @@ export default function FancyApp() {
                 size="sm"
                 className="w-full"
               >
-                {link.label}
+                <NavLabel label={link.label} reduced={reduced} />
               </Button>
             )}
           </NavLink>
