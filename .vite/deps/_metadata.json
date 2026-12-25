@@ -1,0 +1,106 @@
+{
+  "hash": "d0526626",
+  "configHash": "4d3fd9e5",
+  "lockfileHash": "95c689f9",
+  "browserHash": "7aea7f7a",
+  "optimized": {
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "a2b1fc93",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "42b954d2",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "05b44760",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "02f987d9",
+      "needsInterop": false
+    },
+    "motion/react": {
+      "src": "../../node_modules/motion/dist/es/react.mjs",
+      "file": "motion_react.js",
+      "fileHash": "2c850997",
+      "needsInterop": false
+    },
+    "@base-ui/react/button": {
+      "src": "../../node_modules/@base-ui/react/button/index.mjs",
+      "file": "@base-ui_react_button.js",
+      "fileHash": "37f00bbd",
+      "needsInterop": false
+    },
+    "class-variance-authority": {
+      "src": "../../node_modules/class-variance-authority/dist/index.mjs",
+      "file": "class-variance-authority.js",
+      "fileHash": "bac2b68e",
+      "needsInterop": false
+    },
+    "lodash": {
+      "src": "../../node_modules/lodash/lodash.js",
+      "file": "lodash.js",
+      "fileHash": "cf4133d0",
+      "needsInterop": true
+    },
+    "@base-ui/react/merge-props": {
+      "src": "../../node_modules/@base-ui/react/merge-props/index.mjs",
+      "file": "@base-ui_react_merge-props.js",
+      "fileHash": "1587afcd",
+      "needsInterop": false
+    },
+    "@base-ui/react/use-render": {
+      "src": "../../node_modules/@base-ui/react/use-render/index.mjs",
+      "file": "@base-ui_react_use-render.js",
+      "fileHash": "325b1a3a",
+      "needsInterop": false
+    },
+    "cn": {
+      "src": "../../node_modules/cn/dist/index.js",
+      "file": "cn.js",
+      "fileHash": "2b2b7ff4",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "drag-measure-ABEXCQRZ": {
+      "file": "drag-measure-ABEXCQRZ.js"
+    },
+    "layout-fetched-OZOUF3CC": {
+      "file": "layout-fetched-OZOUF3CC.js"
+    },
+    "chunk-BHWUR3VH": {
+      "file": "chunk-BHWUR3VH.js"
+    },
+    "chunk-AW7SSJPW": {
+      "file": "chunk-AW7SSJPW.js"
+    },
+    "chunk-K4VEOLZJ": {
+      "file": "chunk-K4VEOLZJ.js"
+    },
+    "chunk-NQQHZTR2": {
+      "file": "chunk-NQQHZTR2.js"
+    },
+    "chunk-2PRX3PIL": {
+      "file": "chunk-2PRX3PIL.js"
+    },
+    "chunk-7TQ7AKFZ": {
+      "file": "chunk-7TQ7AKFZ.js"
+    },
+    "chunk-JCAKUOG4": {
+      "file": "chunk-JCAKUOG4.js"
+    },
+    "chunk-PX6F3LHL": {
+      "file": "chunk-PX6F3LHL.js"
+    }
+  }
+}
