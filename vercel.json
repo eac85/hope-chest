@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/classic", "destination": "/classic.html" },
+    { "source": "/classic/(.*)", "destination": "/classic.html" },
+    { "source": "/index2", "destination": "/index2.html" },
+    { "source": "/index2/(.*)", "destination": "/index2.html" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}
