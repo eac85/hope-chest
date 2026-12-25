@@ -95,6 +95,19 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
             <div className="chest">
               <div className="chest-body">
                 <motion.div className="chest-interior" style={{ opacity: interiorOpacity }} />
+                <div className="chest-panels" aria-hidden="true">
+                  <span className="chest-panel">
+                    <ChestEngraving side="left" />
+                  </span>
+                  <span className="chest-panel chest-panel-center">
+                    <ChestEngraving side="center" />
+                  </span>
+                  <span className="chest-panel">
+                    <ChestEngraving side="right" />
+                  </span>
+                </div>
+                <span className="chest-corner chest-corner-left" aria-hidden="true" />
+                <span className="chest-corner chest-corner-right" aria-hidden="true" />
                 <motion.div className="chest-lock" style={{ y: lockY, rotate: lockRotate }}>
                   <span className="chest-keyhole" />
                 </motion.div>
@@ -117,7 +130,11 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
                 )}
               </div>
               <motion.div className="chest-lid" style={{ rotateX: lidRotate, y: lidY }}>
-                <div className="chest-lid-front" />
+                <div className="chest-lid-front">
+                  <span className="chest-lid-panel" aria-hidden="true">
+                    <ChestEngraving side="lid" />
+                  </span>
+                </div>
                 <div className="chest-lid-under" />
               </motion.div>
               <span className="chest-foot chest-foot-left" />
@@ -131,6 +148,42 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
       </div>
       {sewing}
     </div>
+  );
+}
+
+function ChestEngraving({ side }: { side: "left" | "center" | "right" | "lid" }) {
+  if (side === "lid") {
+    return (
+      <svg className="chest-engrave" viewBox="0 0 220 48" aria-hidden="true">
+        <path d="M18 30c18-16 36-16 54 0M148 30c18-16 36-16 54 0" />
+        <path d="M86 28c8-10 16-14 24-14s16 4 24 14" />
+        <circle cx="110" cy="16" r="3.5" />
+        <path d="M28 36h28M164 36h28" />
+      </svg>
+    );
+  }
+
+  if (side === "center") {
+    return (
+      <svg className="chest-engrave" viewBox="0 0 120 64" aria-hidden="true">
+        <path d="M16 18h88M16 46h88" />
+        <path d="M60 22c-8 6-8 14 0 20c8-6 8-14 0-20Z" />
+        <path d="M44 32h10M66 32h10" />
+        <circle cx="60" cy="32" r="2.4" />
+      </svg>
+    );
+  }
+
+  const flip = side === "right";
+  return (
+    <svg className="chest-engrave" viewBox="0 0 90 64" aria-hidden="true" style={flip ? { transform: "scaleX(-1)" } : undefined}>
+      <path d="M18 48c10-22 24-30 40-28" />
+      <path d="M28 46c2-10 8-16 16-18" />
+      <path d="M22 34c8 1 12 6 12 12" />
+      <path d="M40 28c7 2 11 8 10 15" />
+      <path d="M52 24c6 4 8 10 6 16" />
+      <circle cx="20" cy="46" r="2.2" />
+    </svg>
   );
 }
 
