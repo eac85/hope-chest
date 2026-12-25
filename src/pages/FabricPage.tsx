@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState";
+import { FabricSwatch } from "../components/FabricSwatch";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "../components/ui/card";
-import { FABRIC_PATTERNS } from "../lib/art";
 import { formatYards, longestPiece, totalYards } from "../lib/format";
 import { useStore } from "../store";
 
@@ -30,13 +30,10 @@ export function FabricPage() {
       ) : (
         <div className="stack">
           <div className="fabric-grid">
-            {fabrics.map((fabric, index) => (
+            {fabrics.map((fabric) => (
               <Link className="card-link" key={fabric.id} to={`/fabric/${fabric.id}`}>
                 <Card size="sm" className="fabric-card bg-secondary-background overflow-hidden pt-0">
-                  <div
-                    className={`swatch ${FABRIC_PATTERNS[index % FABRIC_PATTERNS.length]}`}
-                    style={{ backgroundColor: fabric.color }}
-                  />
+                  <FabricSwatch fabric={fabric} className="swatch" />
                   <CardHeader>
                     <CardTitle>{fabric.name}</CardTitle>
                     <p className="fabric-yards">{formatYards(totalYards(fabric.pieces))} yd free</p>

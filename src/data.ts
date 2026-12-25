@@ -1,79 +1,88 @@
-import type { Chest } from "./types";
+import { cloth } from "./lib/fabric-design";
+import type { Chest, Fabric } from "./types";
+
+function fabric(entry: Omit<Fabric, "design" | "svg" | "color"> & { design: Fabric["design"] }): Fabric {
+  return {
+    ...entry,
+    color: entry.design.ground,
+    svg: "",
+  };
+}
 
 export const SAMPLE_CHEST: Chest = {
   fabrics: [
-    {
+    fabric({
       id: "navy-linen",
       name: "Navy linen",
       kind: "woven",
       widthIn: 54,
       pieces: [3.5],
-      color: "#2F4C63",
-    },
-    {
+      design: cloth("solid", "#2F4C63", "#F7F0DF", "#C99A4E", 16),
+    }),
+    fabric({
       id: "red-check",
       name: "Red check",
       kind: "woven",
       widthIn: 45,
       pieces: [1.25, 0.75],
-      color: "#C45A3A",
-    },
-    {
+      design: cloth("checks", "#C45A3A", "#7E3B36", "#F3EAD0", 18),
+    }),
+    fabric({
       id: "olive-twill",
       name: "Olive twill",
       kind: "woven",
       widthIn: 60,
       pieces: [1.25],
-      color: "#6B7548",
-    },
-    {
+      design: cloth("stripes", "#6B7548", "#4E5634", "#C99A4E", 10),
+    }),
+    fabric({
       id: "rose-lawn",
       name: "Rose lawn",
       kind: "woven",
       widthIn: 45,
       pieces: [1.5, 1.5],
-      color: "#D9B8A0",
-    },
-    {
+      design: cloth("dots", "#D9B8A0", "#A8401F", "#56633A", 16),
+    }),
+    fabric({
       id: "rust-cord",
       name: "Rust cord",
       kind: "woven",
       widthIn: 54,
       pieces: [2.25],
-      color: "#944B35",
-    },
-    {
+      design: cloth("stripes", "#944B35", "#6E3224", "#E0D3B1", 8),
+    }),
+    fabric({
       id: "grey-flannel",
       name: "Grey flannel",
       kind: "woven",
       widthIn: 60,
       pieces: [2],
-      color: "#8A8680",
-    },
-    {
+      design: cloth("solid", "#8A8680", "#F7F0DF", "#C99A4E", 16),
+    }),
+    fabric({
       id: "red-plaid",
       name: "Red plaid",
       kind: "woven",
       widthIn: 54,
       pieces: [3],
-      color: "#7E3B36",
-    },
-    {
+      design: cloth("plaid", "#7E3B36", "#4A2E28", "#C99A4E", 22),
+    }),
+    fabric({
       id: "sand-canvas",
       name: "Sand canvas",
       kind: "woven",
       widthIn: 60,
       pieces: [3],
-      color: "#C6B895",
-    },
-    {
+      design: cloth("solid", "#C6B895", "#4A2E28", "#7E3B36", 16),
+    }),
+    fabric({
       id: "ivory-silk",
       name: "Ivory silk",
       kind: "woven",
       widthIn: 45,
       pieces: [1.5],
-      color: "#F3EAD0",
-    },
+      design: cloth("solid", "#F3EAD0", "#7E3B36", "#C99A4E", 16),
+    }),
   ],
   patterns: [
     {

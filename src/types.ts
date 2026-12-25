@@ -12,6 +12,18 @@ export type Stage = (typeof STAGES)[number];
 
 export type FabricKind = "woven" | "knit";
 
+export const FABRIC_MOTIFS = ["solid", "stripes", "dots", "checks", "plaid"] as const;
+
+export type FabricMotif = (typeof FABRIC_MOTIFS)[number];
+
+export type FabricDesign = {
+  motif: FabricMotif;
+  size: number;
+  ground: string;
+  ink: string;
+  accent: string;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -39,6 +51,8 @@ export type Fabric = {
   widthIn: number;
   pieces: number[];
   color: string;
+  design: FabricDesign;
+  svg: string;
 };
 
 export type Chest = {

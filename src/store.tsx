@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { SAMPLE_CHEST } from "./data";
+import { defaultDesign, withArtwork } from "./lib/fabric-design";
 import { newId } from "./lib/format";
 import type { Chest, Fabric, Pattern, Project, Stage } from "./types";
 
@@ -23,13 +24,30 @@ type Store = Chest & {
 
 const StoreContext = createContext<Store | null>(null);
 
+function normalizeChest(chest: Chest): Chest {
+  return {
+    ...chest,
+    fabrics: chest.fabrics.map((fabric) => {
+      if (fabric.design) return withArtwork(fabric);
+      const sample = SAMPLE_CHEST.fabrics.find((item) => item.id === fabric.id);
+      return withArtwork({
+        ...fabric,
+        design: sample?.design ?? defaultDesign(fabric.color),
+      });
+    }),
+  };
+}
+
 function loadChest(): Chest {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return SAMPLE_CHEST;
-    return JSON.parse(raw) as Chest;
+    const chest = normalizeChest(raw ? (JSON.parse(raw) as Chest) : SAMPLE_CHEST);
+    saveChest(chest);
+    return chest;
   } catch {
-    return SAMPLE_CHEST;
+    const chest = normalizeChest(SAMPLE_CHEST);
+    saveChest(chest);
+    return chest;
   }
 }
 
@@ -63,14 +81,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return project;
       },
       addFabric(name) {
-        const fabric: Fabric = {
+        const fabric = withArtwork({
           id: newId(),
           name,
           kind: "woven",
           widthIn: 45,
           pieces: [1],
           color: "#476170",
-        };
+          design: defaultDesign("#476170"),
+        });
         commit({ ...chest, fabrics: [fabric, ...chest.fabrics] });
         return fabric;
       },
@@ -98,7 +117,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         commit({
           ...chest,
           fabrics: chest.fabrics.map((fabric) =>
-            fabric.id === id ? { ...fabric, ...patch } : fabric,
+            fabric.id === id ? withArtwork({ ...fabric, ...patch }) : fabric,
           ),
         });
       },

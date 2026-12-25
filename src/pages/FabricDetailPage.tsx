@@ -1,4 +1,6 @@
 import { Link, useParams } from "react-router-dom";
+import { FabricDesigner } from "../components/FabricDesigner";
+import { FabricSwatch } from "../components/FabricSwatch";
 import { FieldSelect } from "../components/FieldSelect";
 import { Button } from "../components/ui/button";
 import {
@@ -10,7 +12,6 @@ import {
 } from "../components/ui/card";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
-import { FABRIC_PATTERNS } from "../lib/art";
 import { formatYards, longestPiece, totalYards } from "../lib/format";
 import { useStore } from "../store";
 import type { FabricKind } from "../types";
@@ -18,8 +19,7 @@ import type { FabricKind } from "../types";
 export function FabricDetailPage() {
   const { id } = useParams();
   const store = useStore();
-  const fabricIndex = store.fabrics.findIndex((item) => item.id === id);
-  const fabric = store.fabrics[fabricIndex];
+  const fabric = store.fabrics.find((item) => item.id === id);
 
   if (!fabric) {
     return <p className="empty">That fabric is not in the chest.</p>;
@@ -45,10 +45,7 @@ export function FabricDetailPage() {
         Back
       </Button>
       <h1 className="page-title">{fabric.name}</h1>
-      <div
-        className={`swatch detail-swatch ${FABRIC_PATTERNS[Math.max(fabricIndex, 0) % FABRIC_PATTERNS.length]}`}
-        style={{ backgroundColor: fabric.color }}
-      />
+      <FabricSwatch fabric={fabric} className="swatch detail-swatch" />
       <Card className="bg-secondary-background">
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
@@ -59,6 +56,10 @@ export function FabricDetailPage() {
               onChange={(event) => store.updateFabric(fabric.id, { name: event.target.value })}
             />
           </div>
+          <FabricDesigner
+            design={fabric.design}
+            onChange={(design) => store.updateFabric(fabric.id, { design, color: design.ground })}
+          />
           <FieldSelect
             id="fabric-kind"
             label="Kind"
