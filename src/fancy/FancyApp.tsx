@@ -1,7 +1,5 @@
-import { memo } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import AnimatedGradient from "../components/fancy/background/animated-gradient-with-svg";
 import Float from "../components/fancy/blocks/float";
 import LetterSwapForward from "../components/fancy/text/letter-swap-forward-anim";
 import ScrambleHover from "../components/fancy/text/scramble-hover";
@@ -25,18 +23,6 @@ const LINKS = [
   { to: "/patterns", label: "Patterns" },
   { to: "/fabric", label: "Fabric" },
 ];
-
-const FancyBackdrop = memo(function FancyBackdrop() {
-  return (
-    <div className="fancy-bg" aria-hidden="true">
-      <AnimatedGradient
-        colors={["#c99a4e88", "#7e3b3688", "#47617088", "#944b3566", "#d27a5c55"]}
-        speed={14}
-        blur="heavy"
-      />
-    </div>
-  );
-});
 
 function NavLabel({ label, reduced }: { label: string; reduced: boolean }) {
   if (reduced) return label;
@@ -76,7 +62,6 @@ export default function FancyApp() {
 
   return (
     <div className="app fancy">
-      <FancyBackdrop />
       <header className="topbar">
         <NavLink to="/" className="brand">
           <Float
