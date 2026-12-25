@@ -29,8 +29,8 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     offset: ["start start", "end end"],
   });
 
-  const lidRotate = useTransform(scrollYProgress, [0.08, 0.3], [0, -50]);
-  const lidY = useTransform(scrollYProgress, [0.08, 0.3], [0, -10]);
+  const lidRotate = useTransform(scrollYProgress, [0.08, 0.32], [0, -22]);
+  const lidY = useTransform(scrollYProgress, [0.08, 0.32], [0, -46]);
   const lockRotate = useTransform(scrollYProgress, [0.02, 0.07, 0.12], [0, -9, 0]);
   const lockY = useTransform(scrollYProgress, [0.02, 0.07, 0.12], [0, -4, 0]);
   const interiorOpacity = useTransform(scrollYProgress, [0.16, 0.3, 0.4, 0.5], [0, 1, 1, 0]);
@@ -145,12 +145,12 @@ function ChestSlip({
 }) {
   const start = 0.34 + index * 0.07;
   const end = start + 0.16;
-  const spread = (index - (total - 1) / 2) * 18;
-  const y = useTransform(progress, [start, end], [28, -138 - index * 8]);
+  const spread = (index - (total - 1) / 2) * 14;
+  const y = useTransform(progress, [start, end], [54, -178 - index * 6]);
   const x = useTransform(progress, [start, end], [0, spread]);
-  const rotate = useTransform(progress, [start, end], [0, (index - (total - 1) / 2) * 3]);
-  const scale = useTransform(progress, [start, end], [0.7, 1]);
-  const opacity = useTransform(progress, [start, start + 0.04, 0.86, 0.98], [0, 1, 1, 0]);
+  const rotate = useTransform(progress, [start, end], [0, (index - (total - 1) / 2) * 2.5]);
+  const scale = useTransform(progress, [start, end], [0.78, 1]);
+  const opacity = useTransform(progress, [start, start + 0.05, 0.86, 0.98], [0, 1, 1, 0]);
 
   return (
     <motion.div className="chest-slip" style={{ x, y, rotate, scale, opacity }}>
