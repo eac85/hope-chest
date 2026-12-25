@@ -5,3 +5,4 @@ dist
 *.tsbuildinfo
 api/target
 api/data
+api/.env
