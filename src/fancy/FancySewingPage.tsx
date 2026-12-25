@@ -1,7 +1,8 @@
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState";
+import { FabricSwatch } from "../components/FabricSwatch";
 import { PageTitle } from "../components/PageTitle";
 import { Badge } from "../components/ui/badge";
 import {
@@ -14,6 +15,7 @@ import {
 import { formatYards } from "../lib/format";
 import { usePrefersReducedMotion } from "../look";
 import { useStore } from "../store";
+import type { Fabric } from "../types";
 
 type FancySewingPageProps = {
   onHeroActive?: (active: boolean) => void;
@@ -36,6 +38,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
   const interiorOpacity = useTransform(scrollYProgress, [0.16, 0.3, 0.4, 0.5], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const heroFade = useTransform(scrollYProgress, [0.82, 1], [1, 0]);
+  const [frontId, setFrontId] = useState<string | null>(null);
 
   useEffect(() => {
     onHeroActive?.(!reduced);
@@ -46,7 +49,6 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     onHeroActive?.(value < 0.9);
   });
 
-  const emerging = active.slice(0, 5);
   const sewing = (
     <div className="sewing-normal narrow">
       <PageTitle>On the table</PageTitle>
@@ -89,7 +91,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
       <div className="chest-hero" ref={heroRef}>
         <motion.div className="chest-hero-pin" style={{ opacity: heroFade }}>
           <p className="chest-hero-brand">hope chest</p>
-          <div className="chest-scene" aria-hidden="true">
+          <div className="chest-scene">
             <div className="chest">
               <div className="chest-body">
                 <motion.div className="chest-interior" style={{ opacity: interiorOpacity }} />
@@ -98,16 +100,18 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
                 </motion.div>
               </div>
               <div className="chest-emerge">
-                {emerging.length === 0 ? (
-                  <ChestSlip progress={scrollYProgress} index={0} total={1} label="nothing on the table yet" />
+                {fabrics.length === 0 ? (
+                  <p className="chest-empty">nothing in the chest yet</p>
                 ) : (
-                  emerging.map((project, index) => (
-                    <ChestSlip
-                      key={project.id}
+                  fabrics.map((fabric, index) => (
+                    <FabricSquare
+                      key={fabric.id}
+                      fabric={fabric}
                       progress={scrollYProgress}
                       index={index}
-                      total={emerging.length}
-                      label={project.name}
+                      total={fabrics.length}
+                      front={frontId === fabric.id}
+                      onFront={setFrontId}
                     />
                   ))
                 )}
@@ -130,29 +134,107 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
   );
 }
 
-function ChestSlip({
+function FabricSquare({
+  fabric,
   progress,
   index,
   total,
-  label,
+  front,
+  onFront,
 }: {
+  fabric: Fabric;
   progress: MotionValue<number>;
   index: number;
   total: number;
-  label: string;
+  front: boolean;
+  onFront: (id: string) => void;
 }) {
-  const start = 0.34 + index * 0.07;
-  const end = start + 0.16;
-  const spread = (index - (total - 1) / 2) * 14;
-  const y = useTransform(progress, [start, end], [54, -178 - index * 6]);
-  const x = useTransform(progress, [start, end], [0, spread]);
-  const rotate = useTransform(progress, [start, end], [0, (index - (total - 1) / 2) * 2.5]);
-  const scale = useTransform(progress, [start, end], [0.78, 1]);
-  const opacity = useTransform(progress, [start, start + 0.05, 0.86, 0.98], [0, 1, 1, 0]);
+  const start = 0.34 + index * 0.025;
+  const end = start + 0.12;
+  const phone = typeof window !== "undefined" && window.innerWidth < 860;
+  const columns = phone ? (total > 4 ? Math.ceil(total / 2) : Math.max(total, 1)) : Math.max(total, 1);
+  const row = Math.floor(index / columns);
+  const col = index % columns;
+  const rows = Math.ceil(total / columns);
+  const gapX = phone ? 62 : 82;
+  const gapY = phone ? 78 : 96;
+  const settledX = (col - (columns - 1) / 2) * gapX;
+  const settledY = (phone ? -210 : -232) - (rows - 1 - row) * gapY;
+  const y = useTransform(progress, [start, end], [48, settledY]);
+  const x = useTransform(progress, [start, end], [0, settledX]);
+  const scale = useTransform(progress, [start, end], [0.72, 1]);
+  const opacity = useTransform(progress, [start, start + 0.04, 0.86, 0.98], [0, 1, 1, 0]);
+  const [moved, setMoved] = useState({ x: 0, y: 0 });
+  const [ready, setReady] = useState(false);
+  const drag = useRef<{ pointerId: number; x: number; y: number; ox: number; oy: number } | null>(null);
+
+  useEffect(() => {
+    setReady(progress.get() >= end);
+  }, [progress, end]);
+
+  useMotionValueEvent(progress, "change", (value) => {
+    setReady(value >= end && value < 0.86);
+  });
+
+  function moveBy(dx: number, dy: number) {
+    setMoved((current) => ({ x: current.x + dx, y: current.y + dy }));
+  }
 
   return (
-    <motion.div className="chest-slip" style={{ x, y, rotate, scale, opacity }}>
-      {label}
+    <motion.div
+      className="chest-square-slot"
+      style={{ x, y, scale, opacity, zIndex: front ? 20 : index + 1 }}
+    >
+      <button
+        type="button"
+        className="chest-square"
+        aria-label={`${fabric.name} fabric square`}
+        disabled={!ready}
+        style={{ transform: `translate(${moved.x}px, ${moved.y}px)` }}
+        onPointerDown={(event) => {
+          if (!ready) return;
+          event.preventDefault();
+          event.currentTarget.setPointerCapture(event.pointerId);
+          drag.current = {
+            pointerId: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            ox: moved.x,
+            oy: moved.y,
+          };
+          onFront(fabric.id);
+        }}
+        onPointerMove={(event) => {
+          const active = drag.current;
+          if (!active || active.pointerId !== event.pointerId) return;
+          setMoved({
+            x: active.ox + event.clientX - active.x,
+            y: active.oy + event.clientY - active.y,
+          });
+        }}
+        onPointerUp={(event) => {
+          if (drag.current?.pointerId === event.pointerId) drag.current = null;
+        }}
+        onPointerCancel={(event) => {
+          if (drag.current?.pointerId === event.pointerId) drag.current = null;
+        }}
+        onKeyDown={(event) => {
+          if (!ready) return;
+          const step = event.shiftKey ? 24 : 12;
+          if (event.key === "ArrowLeft") moveBy(-step, 0);
+          else if (event.key === "ArrowRight") moveBy(step, 0);
+          else if (event.key === "ArrowUp") moveBy(0, -step);
+          else if (event.key === "ArrowDown") moveBy(0, step);
+          else return;
+          event.preventDefault();
+          onFront(fabric.id);
+        }}
+      >
+        <span className="chest-square-cloth">
+          <FabricSwatch fabric={fabric} square className="chest-square-swatch" />
+        </span>
+        <span className="chest-square-name">{fabric.name}</span>
+      </button>
     </motion.div>
   );
 }

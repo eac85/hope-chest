@@ -552,7 +552,7 @@ html.fancy-look [data-slot="select-item"] {
   perspective: 1200px;
   perspective-origin: 50% 42%;
   width: min(460px, 100%);
-  height: 360px;
+  height: 400px;
   margin: 0 auto;
   display: grid;
   align-items: end;
@@ -571,21 +571,68 @@ html.fancy-look [data-slot="select-item"] {
   pointer-events: none;
 }
 
-.chest-slip {
-  grid-area: 1 / 1;
-  display: grid;
-  place-items: center;
-  width: min(240px, 62vw);
-  min-height: 54px;
-  padding: 10px 14px;
-  border: 1px solid #c99a4e88;
-  border-radius: 16px;
-  background: #fbf7f0;
-  color: #4a2e28;
+.chest-empty {
+  margin: 0;
+  color: #6e4e45;
   font-family: "Jersey 15", sans-serif;
   font-size: 20px;
+}
+
+.chest-square-slot {
+  grid-area: 1 / 1;
+}
+
+.chest-square {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #7e3b36;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.chest-square:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.chest-square:active {
+  cursor: grabbing;
+}
+
+.chest-square-cloth {
+  display: block;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid #c99a4e88;
+  border-radius: 8px;
+  background: #fbf7f0;
+  box-shadow: 0 10px 22px #4a2e2818;
+}
+
+.chest-square-swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chest-square-name {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  max-width: 84px;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 14px;
+  line-height: 1.1;
   text-align: center;
-  box-shadow: 0 10px 22px #4a2e2814;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .sewing-normal {
@@ -740,16 +787,21 @@ html.fancy-look [data-slot="select-item"] {
   }
 
   .chest-scene {
-    height: 332px;
+    height: 430px;
   }
 
   .chest-hero-brand {
     font-size: 28px;
   }
 
-  .chest-slip {
-    width: min(220px, 72vw);
-    font-size: 18px;
+  .chest-square-cloth {
+    width: 56px;
+    height: 56px;
+  }
+
+  .chest-square-name {
+    max-width: 64px;
+    font-size: 12px;
   }
 
   .sewing-normal {
