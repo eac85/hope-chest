@@ -28,19 +28,22 @@ export default function App() {
   const onFabric = location.pathname.startsWith("/fabric");
   const onPatterns = location.pathname.startsWith("/patterns");
 
-  function add() {
+  async function add() {
     if (onFabric) {
-      const fabric = store.addFabric("New fabric");
-      navigate(`/fabric/${fabric.id}`);
+      navigate("/fabric/new");
       return;
     }
-    if (onPatterns) {
-      const pattern = store.addPattern("New pattern");
-      navigate(`/patterns/${pattern.id}`);
+    try {
+      if (onPatterns) {
+        const pattern = await store.addPattern("New pattern");
+        navigate(`/patterns/${pattern.id}`);
+        return;
+      }
+      const project = await store.addProject("New project");
+      navigate(`/projects/${project.id}`);
+    } catch {
       return;
     }
-    const project = store.addProject("New project");
-    navigate(`/projects/${project.id}`);
   }
 
   const addLabel = onFabric ? "Add fabric" : onPatterns ? "Add pattern" : "New project";
@@ -91,6 +94,7 @@ export default function App() {
           <Route path="/patterns" element={<PatternsPage />} />
           <Route path="/patterns/:id" element={<PatternDetailPage />} />
           <Route path="/fabric" element={<FabricPage />} />
+          <Route path="/fabric/new" element={<FabricDetailPage />} />
           <Route path="/fabric/:id" element={<FabricDetailPage />} />
           <Route path="/projects/:id" element={<ProjectPage />} />
         </Routes>
