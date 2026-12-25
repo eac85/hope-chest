@@ -198,7 +198,7 @@ function FolkSprig() {
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <FolkDaisy cx={92} cy={98} />
+      <FolkDaisy cx={104} cy={100} />
       <path d="M114 90c-8-8-6-16 2-18c4 6 3 12-2 18Z" />
       <path d="M122 108c-10-2-15-9-11-15c8 2 11 8 11 15Z" />
       <path d="M134 118c-10 0-16-7-12-14c8 2 12 7 12 14Z" />

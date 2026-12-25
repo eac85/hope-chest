@@ -693,18 +693,17 @@ html.fancy-look [data-slot="select-item"] {
 .chest-lock {
   position: absolute;
   left: 50%;
-  top: 26px;
+  top: 22px;
   z-index: 3;
   display: grid;
   justify-items: center;
-  width: 32px;
-  height: 58px;
-  margin-left: -16px;
+  width: 28px;
+  height: 56px;
+  margin-left: -14px;
   padding-top: 8px;
   border: 2px solid #f4efe6;
-  border-radius: 2px;
+  border-radius: 2px 2px 13px 13px;
   background: #7e3b36;
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 78% 70%, 72% 100%, 50% 92%, 28% 100%, 22% 70%, 0 62%);
 }
 
 .chest-keyhole {

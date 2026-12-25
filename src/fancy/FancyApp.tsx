@@ -91,8 +91,8 @@ export default function FancyApp() {
               <circle cx="10.4" cy="21.8" r="1.4" fill="#f4efe6" />
               <circle cx="22.6" cy="21.8" r="1.4" fill="#f4efe6" />
               <path d="M26.6 23.6c1.4-.2 2.3.7 2.1 1.9l-1.2 1.4h-1.4l.3 1.4h-1.2l-.3-1.2-.7.7h-.9l.7-1.4c-.7-.2-1-1-.7-1.7.3-.7 1.2-1 1.9-.7Z" fill="#f4efe6" />
-              <path d="M15.5 14.8h5l-.2 5.2-1.1.4-.3 2.6-.9.8-.9-.8-.3-2.6-1.1-.4Z" fill="#7e3b36" stroke="#f4efe6" strokeWidth="1" strokeLinejoin="round" />
-              <circle cx="18" cy="17" r="0.75" fill="#f4efe6" />
+              <rect x="15.6" y="14.6" width="4.8" height="7.6" rx="1.1" fill="#7e3b36" stroke="#f4efe6" strokeWidth="1" />
+              <circle cx="18" cy="17.2" r="0.75" fill="#f4efe6" />
               <rect x="7" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
               <rect x="24.8" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
             </svg>
