@@ -9,12 +9,20 @@ import "./fancy.css";
 
 document.title = "hope chest";
 
-if (window.location.pathname.endsWith("/index2.html") || window.location.pathname === "/index2.html") {
-  window.location.replace(`/index2${window.location.search}${window.location.hash}`);
+const path = window.location.pathname;
+const legacy =
+  path === "/index2" ||
+  path === "/index2/" ||
+  path === "/index2.html" ||
+  path.startsWith("/index2/");
+
+if (legacy) {
+  const next = path.replace(/^\/index2\.html$/, "/").replace(/^\/index2(?=\/|$)/, "") || "/";
+  window.location.replace(`${next}${window.location.search}${window.location.hash}`);
 } else {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <BrowserRouter basename="/index2">
+      <BrowserRouter>
         <StoreProvider>
           <LookProvider look="fancy">
             <FancyApp />
