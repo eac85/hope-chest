@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState";
+import { PageTitle } from "../components/PageTitle";
 import {
   Card,
   CardDescription,
@@ -14,7 +15,7 @@ export function PatternsPage() {
 
   return (
     <>
-      <h1 className="page-title">Patterns</h1>
+      <PageTitle>Patterns</PageTitle>
       {patterns.length === 0 ? (
         <EmptyState>No patterns yet. Add the one you want to make next.</EmptyState>
       ) : (

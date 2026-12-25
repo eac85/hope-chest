@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { FieldSelect } from "../components/FieldSelect";
+import { PageTitle } from "../components/PageTitle";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardFooter } from "../components/ui/card";
 import { Input } from "../components/ui/input";
@@ -28,7 +29,7 @@ export function ProjectPage() {
       >
         Back
       </Button>
-      <h1 className="page-title">{project.name}</h1>
+      <PageTitle>{project.name}</PageTitle>
       <Card className="bg-secondary-background">
         <form
           onSubmit={(event) => {

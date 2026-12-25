@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { PageTitle } from "../components/PageTitle";
 import { Badge } from "../components/ui/badge";
 import {
   Card,
@@ -15,7 +16,7 @@ export function BoardPage() {
 
   return (
     <>
-      <h1 className="page-title">Everything you're making</h1>
+      <PageTitle>Everything you're making</PageTitle>
       <div className="board">
         {STAGES.map((stage) => {
           const items = projects.filter((project) => project.stage === stage);

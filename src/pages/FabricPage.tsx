@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState";
 import { FabricSwatch } from "../components/FabricSwatch";
+import { PageTitle } from "../components/PageTitle";
 import {
   Card,
   CardDescription,
@@ -24,7 +25,7 @@ export function FabricPage() {
 
   return (
     <>
-      <h1 className="page-title">In the chest</h1>
+      <PageTitle>In the chest</PageTitle>
       {fabrics.length === 0 ? (
         <EmptyState>Nothing in the chest yet. Add the fabric closest to you.</EmptyState>
       ) : (

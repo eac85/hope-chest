@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { EmptyState } from "../components/EmptyState";
+import { PageTitle } from "../components/PageTitle";
 import { Badge } from "../components/ui/badge";
 import {
   Card,
@@ -17,7 +18,7 @@ export function SewingPage() {
 
   return (
     <div className="narrow">
-      <h1 className="page-title">On the table</h1>
+      <PageTitle>On the table</PageTitle>
       {active.length === 0 ? (
         <EmptyState>Nothing on the table yet. Start a project.</EmptyState>
       ) : (

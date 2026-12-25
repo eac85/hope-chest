@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { FabricSwatch } from "../components/FabricSwatch";
+import { PageTitle, SectionTitle } from "../components/PageTitle";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -186,11 +187,11 @@ export function PlanPage() {
 
   return (
     <>
-      <h1 className="page-title">What should I make?</h1>
+      <PageTitle>What should I make?</PageTitle>
       <p className="plan-lead">Pull a swatch or a pattern onto the table, then see what fits.</p>
       <div className="plan-layout">
         <aside className="plan-palette">
-          <h2 className="section-title">Swatches</h2>
+          <SectionTitle>Swatches</SectionTitle>
           <div className="plan-tray">
             {store.fabrics.map((fabric) => (
               <button
@@ -207,7 +208,7 @@ export function PlanPage() {
               </button>
             ))}
           </div>
-          <h2 className="section-title">Patterns</h2>
+          <SectionTitle>Patterns</SectionTitle>
           <div className="plan-tray">
             {store.patterns.map((pattern) => (
               <button
@@ -291,7 +292,7 @@ export function PlanPage() {
           </div>
 
           <div className="stack">
-            <h2 className="section-title">What fits</h2>
+            <SectionTitle>What fits</SectionTitle>
             {pairings.length === 0 ? (
               <p className="muted">Put at least one swatch and one pattern on the table.</p>
             ) : (

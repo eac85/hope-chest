@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { FabricDesigner } from "../components/FabricDesigner";
 import { FabricSwatch } from "../components/FabricSwatch";
 import { FieldSelect } from "../components/FieldSelect";
+import { PageTitle, SectionTitle } from "../components/PageTitle";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -44,7 +45,7 @@ export function FabricDetailPage() {
       >
         Back
       </Button>
-      <h1 className="page-title">{fabric.name}</h1>
+      <PageTitle>{fabric.name}</PageTitle>
       <FabricSwatch fabric={fabric} className="swatch detail-swatch" />
       <Card className="bg-secondary-background">
         <CardContent className="grid gap-4">
@@ -103,7 +104,7 @@ export function FabricDetailPage() {
         {formatYards(totalYards(fabric.pieces))} yd free, longest piece {formatYards(longest)} yd
       </p>
       <div className="stack">
-        <h2 className="section-title">What can I make?</h2>
+        <SectionTitle>What can I make?</SectionTitle>
         {matches.length === 0 ? (
           <p className="muted">No patterns fit this piece yet.</p>
         ) : (

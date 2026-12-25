@@ -1,0 +1,166 @@
+html.fancy-look,
+html.fancy-look body {
+  font-family: Outfit, Figtree, system-ui, sans-serif;
+}
+
+html.fancy-look body {
+  background-color: #efe6d0;
+  background-image: none;
+}
+
+.fancy {
+  position: relative;
+  isolation: isolate;
+}
+
+.fancy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.fancy .topbar {
+  background: color-mix(in srgb, var(--secondary-background) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.fancy .brand-float {
+  display: block;
+}
+
+.fancy .page-title,
+.fancy .section-title,
+.fancy [data-slot="card-title"],
+.fancy .plan-chip strong {
+  font-family: Fraunces, "Iowan Old Style", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.fancy .page-title {
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  padding-bottom: 0.08em;
+}
+
+.fancy .page-title-reveal > span {
+  padding-bottom: 0.08em;
+}
+
+.fancy .page-title-reveal {
+  font: inherit;
+  color: inherit;
+}
+
+.fancy .section-title-hover {
+  font: inherit;
+  color: inherit;
+}
+
+.fancy [data-slot="card-description"],
+.fancy .fabric-yards,
+.fancy .facts,
+.fancy .column-count,
+.fancy .slider-value {
+  font-family: "IBM Plex Mono", "Courier Prime", monospace;
+}
+
+.fancy-nav-label {
+  display: inline-flex;
+}
+
+.fancy .card-link [data-slot="card"] {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fancy .card-link:hover [data-slot="card"],
+.fancy .card-link:focus-visible [data-slot="card"] {
+  transform: translateY(-3px);
+  box-shadow: 4px 8px 0 0 var(--border);
+}
+
+.fancy .stack > *,
+.fancy .fabric-grid > *,
+.fancy .pattern-grid > *,
+.fancy .column .card-link,
+.fancy .plan-chip {
+  animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fancy .stack > *:nth-child(1),
+.fancy .fabric-grid > *:nth-child(1),
+.fancy .pattern-grid > *:nth-child(1),
+.fancy .plan-tray .plan-chip:nth-child(1) { animation-delay: 40ms; }
+.fancy .stack > *:nth-child(2),
+.fancy .fabric-grid > *:nth-child(2),
+.fancy .pattern-grid > *:nth-child(2),
+.fancy .plan-tray .plan-chip:nth-child(2) { animation-delay: 80ms; }
+.fancy .stack > *:nth-child(3),
+.fancy .fabric-grid > *:nth-child(3),
+.fancy .pattern-grid > *:nth-child(3),
+.fancy .plan-tray .plan-chip:nth-child(3) { animation-delay: 120ms; }
+.fancy .stack > *:nth-child(4),
+.fancy .fabric-grid > *:nth-child(4),
+.fancy .pattern-grid > *:nth-child(4),
+.fancy .plan-tray .plan-chip:nth-child(4) { animation-delay: 160ms; }
+.fancy .stack > *:nth-child(5),
+.fancy .fabric-grid > *:nth-child(5),
+.fancy .pattern-grid > *:nth-child(5),
+.fancy .plan-tray .plan-chip:nth-child(5) { animation-delay: 200ms; }
+.fancy .stack > *:nth-child(6),
+.fancy .fabric-grid > *:nth-child(6),
+.fancy .pattern-grid > *:nth-child(6),
+.fancy .plan-tray .plan-chip:nth-child(6) { animation-delay: 240ms; }
+.fancy .stack > *:nth-child(n + 7),
+.fancy .fabric-grid > *:nth-child(n + 7),
+.fancy .pattern-grid > *:nth-child(n + 7),
+.fancy .plan-tray .plan-chip:nth-child(n + 7) { animation-delay: 280ms; }
+
+.fancy .column:nth-child(1) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.fancy .column:nth-child(2) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+.fancy .column:nth-child(3) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.fancy .column:nth-child(4) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+.fancy .column:nth-child(5) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+.fancy .column:nth-child(6) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+.fancy .column:nth-child(7) { animation: fancy-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+
+.fancy .detail-swatch,
+.fancy .plan-canvas,
+.fancy [data-slot="card"].bg-secondary-background {
+  animation: fancy-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fancy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fancy-bg,
+  .fancy .brand-float,
+  .fancy .stack > *,
+  .fancy .fabric-grid > *,
+  .fancy .pattern-grid > *,
+  .fancy .column,
+  .fancy .column .card-link,
+  .fancy .plan-chip,
+  .fancy .detail-swatch,
+  .fancy .plan-canvas,
+  .fancy [data-slot="card"].bg-secondary-background {
+    animation: none;
+  }
+
+  .fancy .card-link [data-slot="card"] {
+    transition: none;
+  }
+}

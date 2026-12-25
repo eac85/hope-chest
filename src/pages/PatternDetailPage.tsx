@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { FieldSelect } from "../components/FieldSelect";
+import { PageTitle, SectionTitle } from "../components/PageTitle";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -42,7 +43,7 @@ export function PatternDetailPage() {
       >
         Back
       </Button>
-      <h1 className="page-title">{pattern.name}</h1>
+      <PageTitle>{pattern.name}</PageTitle>
       <Card className="bg-secondary-background">
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
@@ -103,7 +104,7 @@ export function PatternDetailPage() {
         </CardContent>
       </Card>
       <div className="stack" style={{ marginTop: 20 }}>
-        <h2 className="section-title">Fabric that fits</h2>
+        <SectionTitle>Fabric that fits</SectionTitle>
         {matches.length === 0 ? (
           <p className="muted">No fabric in the chest fits this pattern yet.</p>
         ) : (
