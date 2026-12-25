@@ -31,13 +31,13 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     offset: ["start start", "end end"],
   });
 
-  const lidRotate = useTransform(scrollYProgress, [0.08, 0.32], [0, -22]);
-  const lidY = useTransform(scrollYProgress, [0.08, 0.32], [0, -46]);
-  const lockRotate = useTransform(scrollYProgress, [0.02, 0.07, 0.12], [0, -9, 0]);
-  const lockY = useTransform(scrollYProgress, [0.02, 0.07, 0.12], [0, -4, 0]);
-  const interiorOpacity = useTransform(scrollYProgress, [0.16, 0.3, 0.4, 0.5], [0, 1, 1, 0]);
+  const lidRotate = useTransform(scrollYProgress, [0.06, 0.28], [0, -22]);
+  const lidY = useTransform(scrollYProgress, [0.06, 0.28], [0, -46]);
+  const lockRotate = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -9, 0]);
+  const lockY = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -4, 0]);
+  const interiorOpacity = useTransform(scrollYProgress, [0.14, 0.26, 0.42, 0.54], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-  const heroFade = useTransform(scrollYProgress, [0.82, 1], [1, 0]);
+  const heroFade = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
   const [frontId, setFrontId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     if (reduced) return;
-    onHeroActive?.(value < 0.9);
+    onHeroActive?.(value < 0.94);
   });
 
   const sewing = (
@@ -140,16 +140,16 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
 
 function ChestFolkLid() {
   return (
-    <svg className="chest-folk" viewBox="0 0 420 92" aria-hidden="true">
+    <svg className="chest-folk" viewBox="0 0 420 88" aria-hidden="true">
       <g fill="#f4efe6" stroke="#f4efe6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M48 62c46-28 92-30 162-8c70-22 116-20 162 8" fill="none" strokeWidth="2.4" />
-        <path d="M210 54c-8-12-6-22 0-28c6 6 8 16 0 28Z" stroke="none" />
-        <path d="M198 56c-14-6-22-4-28 4c10 4 20 2 28-4Z" stroke="none" />
-        <path d="M222 56c14-6 22-4 28 4c-10 4-20 2-28-4Z" stroke="none" />
-        <ellipse cx="92" cy="48" rx="16" ry="7" transform="rotate(-18 92 48)" stroke="none" />
-        <ellipse cx="128" cy="42" rx="15" ry="6.5" transform="rotate(-12 128 42)" stroke="none" />
-        <ellipse cx="292" cy="42" rx="15" ry="6.5" transform="rotate(12 292 42)" stroke="none" />
-        <ellipse cx="328" cy="48" rx="16" ry="7" transform="rotate(18 328 48)" stroke="none" />
+        <path d="M52 58c52-24 96-26 158-6c62-20 106-18 158 6" fill="none" strokeWidth="2.2" />
+        <path d="M210 52c-6-10-5-18 0-24c5 6 6 14 0 24Z" stroke="none" />
+        <path d="M198 54c-12-5-18-3-22 4c8 3 16 1 22-4Z" stroke="none" />
+        <path d="M222 54c12-5 18-3 22 4c-8 3-16 1-22-4Z" stroke="none" />
+        <ellipse cx="96" cy="46" rx="15" ry="6.2" transform="rotate(-16 96 46)" stroke="none" />
+        <ellipse cx="132" cy="40" rx="14" ry="5.8" transform="rotate(-10 132 40)" stroke="none" />
+        <ellipse cx="288" cy="40" rx="14" ry="5.8" transform="rotate(10 288 40)" stroke="none" />
+        <ellipse cx="324" cy="46" rx="15" ry="6.2" transform="rotate(16 324 46)" stroke="none" />
       </g>
     </svg>
   );
@@ -157,34 +157,24 @@ function ChestFolkLid() {
 
 function ChestFolkFront() {
   return (
-    <svg className="chest-folk" viewBox="0 0 420 176" aria-hidden="true">
-      <g fill="none" stroke="#f4efe6" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M22 34h376" />
-        <path d="M28 48h74M124 48h58M238 48h58M318 48h74" />
-        <path d="M22 62h376" />
-        <path d="M28 158h88M166 160h88M304 158h88" />
+    <svg className="chest-folk" viewBox="0 0 420 168" aria-hidden="true">
+      <g fill="none" stroke="#f4efe6" strokeWidth="2" strokeLinecap="round">
+        <path d="M24 46h372" />
+        <path d="M30 58h70M118 58h56M246 58h56M320 58h70" />
+        <path d="M24 70h372" />
+        <path d="M30 150h82M169 150h82M308 150h82" />
+      </g>
+      <FolkSprig />
+      <g transform="translate(420 0) scale(-1 1)">
+        <FolkSprig />
       </g>
       <g fill="#f4efe6">
-        <FolkSprig />
-        <g transform="translate(420 0) scale(-1 1)">
-          <FolkSprig />
-        </g>
-        <path d="M210 128c-8-10-8-20 0-28c8 8 8 18 0 28Z" />
-        <path d="M198 136c-12-2-20-10-18-18c10 0 16 8 18 18Z" />
-        <path d="M222 136c12-2 20-10 18-18c-10 0-16 8-18 18Z" />
-        <path d="M210 140c-8 8-8 16 0 22c8-6 8-14 0-22Z" />
-        <circle cx="210" cy="136" r="4.2" />
-        <path d="M168 108c-8-2-12-10-8-16c8 2 12 8 8 16Z" />
-        <path d="M252 108c8-2 12-10 8-16c-8 2-12 8-8 16Z" />
-        <circle cx="78" cy="96" r="2.2" />
-        <circle cx="118" cy="128" r="2.2" />
-        <circle cx="156" cy="112" r="2" />
-        <circle cx="342" cy="96" r="2.2" />
-        <circle cx="302" cy="128" r="2.2" />
-        <circle cx="264" cy="112" r="2" />
-        <path d="M348 118c-10-2-16-12-12-22c4-8 14-12 22-8c8 4 10 14 4 20c10-2 18 4 20 12l-8 16-12 2 4 14-10 4-8-16-8 10-8-2 8-14Z" />
-        <circle cx="364" cy="92" r="2.4" fill="#7e3b36" />
-        <path d="M352 128c8-8 16-14 22-20" fill="none" stroke="#7e3b36" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M210 118c-7-9-7-18 0-25c7 7 7 16 0 25Z" />
+        <path d="M199 126c-11-2-17-9-15-16c9 0 14 7 15 16Z" />
+        <path d="M221 126c11-2 17-9 15-16c-9 0-14 7-15 16Z" />
+        <path d="M210 130c-7 7-7 14 0 19c7-5 7-12 0-19Z" />
+        <circle cx="210" cy="126" r="3.6" fill="#7e3b36" />
+        <FolkBird />
       </g>
     </svg>
   );
@@ -194,23 +184,60 @@ function FolkSprig() {
   return (
     <g fill="#f4efe6">
       <path
-        d="M198 122c-36 8-68-4-92-28c-14-14-34-22-52-20"
+        d="M188 124c-34 6-64-4-86-26c-14-14-32-20-50-16"
         fill="none"
         stroke="#f4efe6"
-        strokeWidth="2.4"
+        strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="52" cy="78" r="7" />
-      <path d="M52 64v-7M52 99v7M38 78h-7M73 78h7M42 68l-5-5M62 88l5 5M42 88l-5 5M62 68l5-5" fill="none" stroke="#f4efe6" strokeWidth="2" strokeLinecap="round" />
-      <path d="M78 96c-10-10-8-20 2-22c6 8 4 16-2 22Z" />
-      <path d="M92 108c-12-4-16-14-10-20c10 4 12 12 10 20Z" />
-      <path d="M108 116c-12 0-18-8-14-16c10 2 14 8 14 16Z" />
-      <path d="M86 104c2-12 10-18 18-16c-2 10-8 16-18 16Z" />
-      <path d="M118 96c-2-12 6-20 16-18c0 10-6 16-16 18Z" />
-      <path d="M104 88c8-10 8-20 2-26c-8 8-8 18-2 26Z" />
-      <circle cx="104" cy="96" r="3.4" fill="#7e3b36" />
-      <path d="M136 118c8-14 20-18 30-12c-4 10-14 16-30 12Z" />
-      <path d="M148 104c-2-10 6-18 14-16c2 8-4 14-14 16Z" />
+      <circle cx="54" cy="84" r="6.2" />
+      <path
+        d="M54 72v-6M54 96v6M42 84h-6M66 84h6M45.5 75.5l-4.2-4.2M62.5 92.5l4.2 4.2M45.5 92.5l-4.2 4.2M62.5 75.5l4.2-4.2"
+        fill="none"
+        stroke="#f4efe6"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <FolkDaisy cx={92} cy={98} />
+      <path d="M114 90c-8-8-6-16 2-18c4 6 3 12-2 18Z" />
+      <path d="M122 108c-10-2-15-9-11-15c8 2 11 8 11 15Z" />
+      <path d="M134 118c-10 0-16-7-12-14c8 2 12 7 12 14Z" />
+      <path d="M146 108c2-10 10-14 16-10c-1 7-7 11-16 10Z" />
+      <path d="M156 122c7-11 18-14 26-8c-4 8-13 12-26 8Z" />
+      <path d="M168 108c-1-9 6-15 13-12c1 7-5 12-13 12Z" />
+      <circle cx="80" cy="116" r="1.8" />
+      <circle cx="128" cy="92" r="1.8" />
+      <circle cx="170" cy="116" r="1.8" />
+    </g>
+  );
+}
+
+function FolkDaisy({ cx, cy }: { cx: number; cy: number }) {
+  const petals = [0, 45, 90, 135, 180, 225, 270, 315];
+  return (
+    <g fill="#f4efe6">
+      {petals.map((angle) => (
+        <ellipse
+          key={angle}
+          cx={cx}
+          cy={cy - 8}
+          rx="3.1"
+          ry="6.2"
+          transform={`rotate(${angle} ${cx} ${cy})`}
+        />
+      ))}
+      <circle cx={cx} cy={cy} r="3.2" fill="#7e3b36" />
+    </g>
+  );
+}
+
+function FolkBird() {
+  return (
+    <g fill="#f4efe6">
+      <path d="M332 116c-6-8-2-16 6-18c4-4 10-3 12 1c4-1 8 2 8 6c0 5-3 8-7 9c6 1 10 6 9 12l-8 16h-10l5 14h-7l-5-12l-7 8h-6l6-12c-5-1-8-5-7-10c1-5 6-8 11-8c-4-2-6-6-4-10Z" />
+      <circle cx="350" cy="104" r="1.6" fill="#7e3b36" />
+      <path d="M344 122c6-4 11-8 14-13" fill="none" stroke="#7e3b36" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M348 128c6-3 11-7 14-12M352 132c5-3 9-6 12-11" fill="none" stroke="#7e3b36" strokeWidth="1.2" strokeLinecap="round" />
     </g>
   );
 }
@@ -251,15 +278,15 @@ function FabricSquare({
   front: boolean;
   onFront: (id: string) => void;
 }) {
-  const start = 0.34 + index * 0.025;
-  const end = start + 0.12;
+  const start = 0.32 + index * 0.034;
+  const end = start + 0.24;
   const phone = typeof window !== "undefined" && window.innerWidth < 860;
   const place = rainbowPlace(index, total, phone);
   const y = useTransform(progress, [start, end], [48, place.y]);
   const x = useTransform(progress, [start, end], [0, place.x]);
   const rotate = useTransform(progress, [start, end], [place.spin, place.rotate]);
   const scale = useTransform(progress, [start, end], [0.72, 1]);
-  const opacity = useTransform(progress, [start, start + 0.04, 0.86, 0.98], [0, 1, 1, 0]);
+  const opacity = useTransform(progress, [start, start + 0.05, 0.92, 0.99], [0, 1, 1, 0]);
   const [moved, setMoved] = useState({ x: 0, y: 0 });
   const [ready, setReady] = useState(false);
   const drag = useRef<{ pointerId: number; x: number; y: number; ox: number; oy: number } | null>(null);
@@ -269,7 +296,7 @@ function FabricSquare({
   }, [progress, end]);
 
   useMotionValueEvent(progress, "change", (value) => {
-    setReady(value >= end && value < 0.86);
+    setReady(value >= end && value < 0.92);
   });
 
   function moveBy(dx: number, dy: number) {

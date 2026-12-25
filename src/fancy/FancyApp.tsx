@@ -84,15 +84,15 @@ export default function FancyApp() {
             <svg className="fancy-mark" viewBox="0 0 36 32" aria-hidden="true">
               <path d="M13.2 5.2c0-3.2 9.6-3.2 9.6 0" fill="none" stroke="#4a2e28" strokeWidth="1.8" strokeLinecap="round" />
               <rect x="3" y="6" width="30" height="9" rx="1.2" fill="#4a2e28" />
-              <path d="M7 11.2c4.4-2.4 8.6-2.4 11-0.4c2.4-2 6.6-2 11 0.4" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
+              <path d="M7.2 11.4c4.2-2.2 8.2-2.2 10.8-0.2c2.6-2 6.6-2 10.8 0.2" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
               <rect x="3" y="14.2" width="30" height="14.4" rx="1.2" fill="#7e3b36" />
-              <path d="M6 18.2h24" stroke="#f4efe6" strokeWidth="1" />
-              <path d="M8.2 23.6c3.4 2.4 6.4 2.6 9.4 0.4M18.4 24c3 2.2 6 2 9.4-0.4" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
-              <circle cx="10.2" cy="22.2" r="1.5" fill="#f4efe6" />
-              <circle cx="25.8" cy="22.2" r="1.5" fill="#f4efe6" />
-              <path d="M27.4 24.2c1.6-.2 2.6.8 2.4 2.2l-1.4 1.6h-1.6l.4 1.6h-1.4l-.4-1.4-.8.8h-1l.8-1.6c-.8-.2-1.2-1.2-.8-2 .4-.8 1.4-1.2 2.2-.8Z" fill="#f4efe6" />
-              <rect x="15.4" y="13.4" width="5.2" height="8.4" rx="1.2" fill="#7e3b36" stroke="#f4efe6" strokeWidth="1" />
-              <circle cx="18" cy="16.4" r="0.8" fill="#f4efe6" />
+              <path d="M6 17.6h24" stroke="#f4efe6" strokeWidth="1" />
+              <path d="M8.4 23.2c3.2 2.2 6.2 2.4 9 0.4M18.6 23.6c2.8 2 5.8 1.8 9-0.4" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
+              <circle cx="10.4" cy="21.8" r="1.4" fill="#f4efe6" />
+              <circle cx="22.6" cy="21.8" r="1.4" fill="#f4efe6" />
+              <path d="M26.6 23.6c1.4-.2 2.3.7 2.1 1.9l-1.2 1.4h-1.4l.3 1.4h-1.2l-.3-1.2-.7.7h-.9l.7-1.4c-.7-.2-1-1-.7-1.7.3-.7 1.2-1 1.9-.7Z" fill="#f4efe6" />
+              <path d="M15.5 14.8h5l-.2 5.2-1.1.4-.3 2.6-.9.8-.9-.8-.3-2.6-1.1-.4Z" fill="#7e3b36" stroke="#f4efe6" strokeWidth="1" strokeLinejoin="round" />
+              <circle cx="18" cy="17" r="0.75" fill="#f4efe6" />
               <rect x="7" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
               <rect x="24.8" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
             </svg>
