@@ -31,11 +31,10 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     offset: ["start start", "end end"],
   });
 
-  const lidRotate = useTransform(scrollYProgress, [0.06, 0.28], [0, -22]);
-  const lidY = useTransform(scrollYProgress, [0.06, 0.28], [0, -46]);
+  const lidRotate = useTransform(scrollYProgress, [0.06, 0.3], [0, -52]);
   const lockRotate = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -9, 0]);
   const lockY = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -4, 0]);
-  const interiorOpacity = useTransform(scrollYProgress, [0.14, 0.26, 0.42, 0.54], [0, 1, 1, 0]);
+  const interiorOpacity = useTransform(scrollYProgress, [0.12, 0.28, 0.9, 1], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const heroFade = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
   const [frontId, setFrontId] = useState<string | null>(null);
@@ -117,7 +116,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
                   ))
                 )}
               </div>
-              <motion.div className="chest-lid" style={{ rotateX: lidRotate, y: lidY }}>
+              <motion.div className="chest-lid" style={{ rotateX: lidRotate }}>
                 <div className="chest-lid-front">
                   <span className="chest-handle" aria-hidden="true" />
                   <ChestFolkLid />

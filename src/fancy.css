@@ -681,11 +681,12 @@ html.fancy-look [data-slot="select-item"] {
 
 .chest-interior {
   position: absolute;
-  inset: 8px 8px auto;
+  inset: 10px 10px auto;
   z-index: 1;
   display: grid;
   place-items: center;
-  height: 88px;
+  height: 78px;
+  border: 2px solid #4a2e28;
   border-radius: 2px;
   background: #fbf7f0;
 }
@@ -693,8 +694,8 @@ html.fancy-look [data-slot="select-item"] {
 .chest-lock {
   position: absolute;
   left: 50%;
-  top: 22px;
-  z-index: 3;
+  top: 36px;
+  z-index: 5;
   display: grid;
   justify-items: center;
   width: 28px;
@@ -730,9 +731,9 @@ html.fancy-look [data-slot="select-item"] {
   left: 0;
   right: 0;
   top: 28px;
-  z-index: 2;
+  z-index: 4;
   height: 88px;
-  transform-origin: 50% 0%;
+  transform-origin: 50% 100%;
   transform-style: preserve-3d;
 }
 
