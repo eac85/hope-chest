@@ -629,13 +629,6 @@ html.fancy-look [data-slot="select-item"] {
   background: #fbf7f0;
 }
 
-.chest-well-label {
-  font-family: "Jersey 15", sans-serif;
-  font-size: 28px;
-  letter-spacing: 0.04em;
-  color: #7e3b36;
-}
-
 .chest-lock {
   position: absolute;
   left: 50%;
@@ -774,10 +767,6 @@ html.fancy-look [data-slot="select-item"] {
 
   .chest-lid {
     height: 84px;
-  }
-
-  .chest-well-label {
-    font-size: 22px;
   }
 
   .fancy-mark {

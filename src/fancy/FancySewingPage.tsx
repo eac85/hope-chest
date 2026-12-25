@@ -92,9 +92,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
           <div className="chest-scene" aria-hidden="true">
             <div className="chest">
               <div className="chest-body">
-                <motion.div className="chest-interior" style={{ opacity: interiorOpacity }}>
-                  <span className="chest-well-label">hope chest</span>
-                </motion.div>
+                <motion.div className="chest-interior" style={{ opacity: interiorOpacity }} />
                 <motion.div className="chest-lock" style={{ y: lockY, rotate: lockRotate }}>
                   <span className="chest-keyhole" />
                 </motion.div>
