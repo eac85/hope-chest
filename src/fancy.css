@@ -313,8 +313,19 @@ html.fancy-look [data-slot="select-item"] {
   border-radius: 16px;
 }
 
+.fancy .nav-desktop [data-slot="button"],
 .fancy .nav-phone [data-slot="button"] {
+  border-width: 0 !important;
+  border-color: transparent !important;
   border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+.fancy .nav-desktop [data-slot="button"]:hover,
+.fancy .nav-desktop [data-slot="button"]:focus-visible,
+.fancy .nav-phone [data-slot="button"]:hover,
+.fancy .nav-phone [data-slot="button"]:focus-visible {
+  box-shadow: none !important;
 }
 
 .fancy .column {
