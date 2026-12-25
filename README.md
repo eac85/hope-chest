@@ -20,6 +20,8 @@ The API listens on http://127.0.0.1:8080 and reads `SUPABASE_DB_URL`, `SUPABASE_
 
 Vercel serves the screens. Railway runs the API.
 
+Leave the Railway Root Directory blank so it can see `api/mvnw`. The repo-root `nixpacks.toml` installs Java 21 for that API build.
+
 On Railway, set:
 
 - `SUPABASE_DB_URL` to the Supabase session pooler JDBC URL
