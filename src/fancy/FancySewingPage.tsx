@@ -246,21 +246,23 @@ function scatter(index: number, salt: number) {
   return wave - Math.floor(wave);
 }
 
-function rainbowPlace(index: number, total: number, phone: boolean) {
+function scatterPlace(index: number, total: number, phone: boolean) {
   const t = total <= 1 ? 0.5 : index / (total - 1);
-  const arc = Math.sin(t * Math.PI);
-  const preferredGap = phone ? 38 : 60;
-  const span = phone ? 300 : 760;
+  const preferredGap = phone ? 44 : 76;
+  const span = phone ? 292 : 700;
   const gap = total <= 1 ? preferredGap : Math.min(preferredGap, span / (total - 1));
-  const rise = phone ? 62 : 86;
-  const jitterX = (scatter(index, 1) - 0.5) * (phone ? 14 : 22);
-  const jitterY = (scatter(index, 2) - 0.5) * (phone ? 12 : 18);
-  const jitterR = (scatter(index, 3) - 0.5) * 16;
+  const jitterX = (scatter(index, 1) - 0.5) * (phone ? 26 : 46);
+  const hops = [0.4, 0.06, 0.68, 0.94, 0.05, 0.08, 0.86, 0.1, 0.76];
+  const hop = hops[index % hops.length] + (scatter(index, 2) - 0.5) * 0.06;
+  const near = phone ? -124 : -150;
+  const far = phone ? -214 : -258;
+  const limit = phone ? 148 : 390;
+  const x = Math.max(-limit, Math.min(limit, (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX));
   return {
-    x: (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX,
-    y: (phone ? -214 : -236) - arc * rise + jitterY,
-    rotate: (t - 0.5) * 28 + jitterR,
-    spin: (scatter(index, 4) - 0.5) * 36,
+    x,
+    y: near + Math.max(0, Math.min(1, hop)) * (far - near),
+    rotate: (scatter(index, 3) - 0.5) * (phone ? 22 : 28),
+    spin: (scatter(index, 4) - 0.5) * 44,
   };
 }
 
@@ -297,7 +299,7 @@ function FabricSquare({
 }) {
   const { start, end } = emergeTiming(index, total);
   const phone = typeof window !== "undefined" && window.innerWidth < 860;
-  const place = rainbowPlace(index, total, phone);
+  const place = scatterPlace(index, total, phone);
   const shown = Math.min(start + 0.05, end);
   const hide = Math.max(0.92, shown + 0.02);
   const gone = hide + 0.07;
