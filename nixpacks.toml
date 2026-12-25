@@ -1,0 +1,14 @@
+# Railway sees package.json at the repo root and would otherwise build Node.
+# The API is the Spring Boot app in api/, which needs a JDK for Maven.
+[phases.setup]
+nixPkgs = ["...", "jdk21", "unzip"]
+
+[phases.install]
+cmds = ["chmod +x api/mvnw"]
+
+[phases.build]
+cmds = ["sh scripts/railway-build.sh"]
+cacheDirectories = ["/root/.m2"]
+
+[start]
+cmd = "java -jar api/target/api-0.0.1-SNAPSHOT.jar"
