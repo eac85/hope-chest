@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Float from "../components/fancy/blocks/float";
+import ElasticLine from "../components/fancy/physics/elastic-line";
 import ScrambleHover from "../components/fancy/text/scramble-hover";
 import CenterUnderline from "../components/fancy/text/underline-center";
 import VariableFontHoverByLetter from "../components/fancy/text/variable-font-hover-by-letter";
@@ -97,6 +98,20 @@ export default function FancyApp() {
           {reduced ? addLabel : <ScrambleHover text={addLabel} scrambleSpeed={28} maxIterations={8} />}
         </Button>
       </header>
+
+      <div className="fancy-divider" aria-hidden="true">
+        {reduced ? (
+          <span className="fancy-divider-static" />
+        ) : (
+          <ElasticLine
+            grabThreshold={12}
+            releaseThreshold={34}
+            strokeWidth={1.5}
+            animateInTransition={{ duration: 0.45, ease: "easeInOut" }}
+            transition={{ type: "spring", stiffness: 280, damping: 12 }}
+          />
+        )}
+      </div>
 
       <AnimatePresence mode="wait">
         <motion.main

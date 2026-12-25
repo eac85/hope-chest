@@ -46,7 +46,30 @@ html.fancy-look body {
 }
 
 .fancy .topbar {
-  border-bottom: 1px solid #c99a4e55;
+  position: relative;
+  z-index: 4;
+  border-bottom: 0;
+}
+
+.fancy-divider {
+  position: relative;
+  z-index: 3;
+  height: 72px;
+  margin: -36px 0;
+  color: #c99a4e;
+  pointer-events: none;
+}
+
+.fancy-divider svg {
+  display: block;
+  overflow: visible;
+}
+
+.fancy-divider-static {
+  display: block;
+  height: 1px;
+  margin-top: 35.5px;
+  background: #c99a4e88;
 }
 
 .fancy .nav-phone {
