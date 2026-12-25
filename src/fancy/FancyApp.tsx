@@ -80,19 +80,15 @@ export default function FancyApp() {
         </NavLink>
         <nav className="nav-desktop">
           {LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === "/"}>
-              {({ isActive }) => (
-                <Button
-                  nativeButton={false}
-                  render={<span />}
-                  variant={isActive ? "default" : "neutral"}
-                  size="sm"
-                >
-                  <CenterUnderline className="fancy-nav-label">
-                    <NavLabel label={link.label} reduced={reduced} />
-                  </CenterUnderline>
-                </Button>
-              )}
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) => `fancy-nav-link${isActive ? " is-active" : ""}`}
+            >
+              <CenterUnderline className="fancy-nav-label">
+                <NavLabel label={link.label} reduced={reduced} />
+              </CenterUnderline>
             </NavLink>
           ))}
         </nav>
@@ -128,18 +124,13 @@ export default function FancyApp() {
 
       <nav className="nav-phone">
         {LINKS.map((link) => (
-          <NavLink key={link.to} to={link.to} end={link.to === "/"}>
-            {({ isActive }) => (
-              <Button
-                nativeButton={false}
-                render={<span />}
-                variant={isActive ? "default" : "neutral"}
-                size="sm"
-                className="w-full"
-              >
-                <NavLabel label={link.label} reduced={reduced} />
-              </Button>
-            )}
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === "/"}
+            className={({ isActive }) => `fancy-nav-link${isActive ? " is-active" : ""}`}
+          >
+            <NavLabel label={link.label} reduced={reduced} />
           </NavLink>
         ))}
       </nav>

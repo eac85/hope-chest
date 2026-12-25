@@ -115,6 +115,51 @@ html.fancy-look body {
   font-family: "Space Grotesk", sans-serif;
 }
 
+.fancy .nav-desktop {
+  align-items: center;
+  gap: 22px;
+}
+
+.fancy .fancy-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  color: #6e4e45;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-decoration: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.fancy .fancy-nav-link:hover,
+.fancy .fancy-nav-link:focus-visible,
+.fancy .fancy-nav-link.is-active {
+  color: #7e3b36;
+}
+
+.fancy .fancy-nav-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fancy .nav-phone {
+  gap: 0;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.fancy .nav-phone .fancy-nav-link {
+  width: 100%;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
 .fancy [data-slot="card-description"],
 .fancy .fabric-yards,
 .fancy .facts,
@@ -311,21 +356,6 @@ html.fancy-look [data-slot="select-item"] {
 .fancy .plan-ghost {
   border: 1px solid #c99a4e88;
   border-radius: 16px;
-}
-
-.fancy .nav-desktop [data-slot="button"],
-.fancy .nav-phone [data-slot="button"] {
-  border-width: 0 !important;
-  border-color: transparent !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-}
-
-.fancy .nav-desktop [data-slot="button"]:hover,
-.fancy .nav-desktop [data-slot="button"]:focus-visible,
-.fancy .nav-phone [data-slot="button"]:hover,
-.fancy .nav-phone [data-slot="button"]:focus-visible {
-  box-shadow: none !important;
 }
 
 .fancy .column {
