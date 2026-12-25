@@ -14,7 +14,8 @@ import { formatYards } from "../lib/format";
 import { usePrefersReducedMotion } from "../look";
 import { useStore } from "../store";
 
-const lidTransition = { type: "spring" as const, stiffness: 68, damping: 16, mass: 1 };
+const lidTransition = { type: "spring" as const, stiffness: 72, damping: 15, mass: 0.95 };
+const lockTransition = { type: "spring" as const, stiffness: 420, damping: 16 };
 
 export function FancySewingPage() {
   const { projects, fabrics } = useStore();
@@ -30,32 +31,41 @@ export function FancySewingPage() {
         aria-hidden="true"
       >
         <div className="chest">
-          <div className="chest-tilt">
-            <div className="chest-wall chest-back" />
-            <div className="chest-wall chest-left" />
-            <div className="chest-wall chest-right" />
-            <div className="chest-base">
+          <div className="chest-body">
+            <motion.div
+              className="chest-interior"
+              variants={{
+                closed: { opacity: 0 },
+                open: { opacity: 1 },
+              }}
+              transition={{ duration: 0.35, delay: reduced ? 0 : 0.48 }}
+            >
               <span className="chest-well-label">hope chest</span>
-            </div>
-            <div className="chest-wall chest-front">
-              <span className="chest-front-clasp" />
-            </div>
-            <div className="chest-lid-wrap">
-              <motion.div
-                className="chest-lid"
-                variants={{
-                  closed: { rotateX: -90 },
-                  open: { rotateX: 18 },
-                }}
-                transition={reduced ? { duration: 0 } : { ...lidTransition, delay: 0.32 }}
-              >
-                <div className="chest-lid-top" />
-                <div className="chest-lid-under">
-                  <span className="chest-clasp" />
-                </div>
-              </motion.div>
-            </div>
+            </motion.div>
+            <motion.div
+              className="chest-lock"
+              variants={{
+                closed: { y: 0, rotate: 0 },
+                open: { y: [0, -3, 2, 0], rotate: [0, -8, 6, 0] },
+              }}
+              transition={reduced ? { duration: 0 } : { ...lockTransition, delay: 0.12 }}
+            >
+              <span className="chest-keyhole" />
+            </motion.div>
           </div>
+          <motion.div
+            className="chest-lid"
+            variants={{
+              closed: { rotateX: 0, y: 0 },
+              open: { rotateX: -50, y: -10 },
+            }}
+            transition={reduced ? { duration: 0 } : { ...lidTransition, delay: 0.34 }}
+          >
+            <div className="chest-lid-front" />
+            <div className="chest-lid-under" />
+          </motion.div>
+          <span className="chest-foot chest-foot-left" />
+          <span className="chest-foot chest-foot-right" />
         </div>
       </motion.div>
 
@@ -66,7 +76,7 @@ export function FancySewingPage() {
         transition={
           reduced
             ? { duration: 0 }
-            : { delay: 0.92, duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+            : { delay: 0.98, duration: 0.55, ease: [0.22, 1, 0.36, 1] }
         }
       >
         <PageTitle>On the table</PageTitle>
@@ -85,7 +95,7 @@ export function FancySewingPage() {
                     reduced
                       ? { duration: 0 }
                       : {
-                          delay: 1.04 + index * 0.08,
+                          delay: 1.1 + index * 0.08,
                           type: "spring",
                           stiffness: 260,
                           damping: 24,
