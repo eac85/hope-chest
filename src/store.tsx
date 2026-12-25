@@ -31,9 +31,10 @@ type Store = Chest & {
 const StoreContext = createContext<Store | null>(null);
 
 function normalizeChest(chest: Chest): Chest {
+  const fabrics = Array.isArray(chest.fabrics) ? chest.fabrics : SAMPLE_CHEST.fabrics;
   return {
     ...chest,
-    fabrics: chest.fabrics.map((fabric) => {
+    fabrics: fabrics.map((fabric) => {
       if (fabric.design) return withArtwork(fabric);
       const sample = SAMPLE_CHEST.fabrics.find((item) => item.id === fabric.id);
       return withArtwork({
@@ -41,6 +42,8 @@ function normalizeChest(chest: Chest): Chest {
         design: sample?.design ?? defaultDesign(fabric.color),
       });
     }),
+    projects: Array.isArray(chest.projects) ? chest.projects : SAMPLE_CHEST.projects,
+    patterns: Array.isArray(chest.patterns) ? chest.patterns : SAMPLE_CHEST.patterns,
     canvas: Array.isArray(chest.canvas) ? chest.canvas : [],
   };
 }

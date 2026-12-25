@@ -250,7 +250,9 @@ function scatter(index: number, salt: number) {
 function rainbowPlace(index: number, total: number, phone: boolean) {
   const t = total <= 1 ? 0.5 : index / (total - 1);
   const arc = Math.sin(t * Math.PI);
-  const gap = phone ? 38 : 60;
+  const preferredGap = phone ? 38 : 60;
+  const span = phone ? 300 : 760;
+  const gap = total <= 1 ? preferredGap : Math.min(preferredGap, span / (total - 1));
   const rise = phone ? 62 : 86;
   const jitterX = (scatter(index, 1) - 0.5) * (phone ? 14 : 22);
   const jitterY = (scatter(index, 2) - 0.5) * (phone ? 12 : 18);
@@ -261,6 +263,22 @@ function rainbowPlace(index: number, total: number, phone: boolean) {
     rotate: (t - 0.5) * 28 + jitterR,
     spin: (scatter(index, 4) - 0.5) * 36,
   };
+}
+
+function emergeTiming(index: number, total: number) {
+  const first = 0.32;
+  const lastDone = 0.88;
+  const preferredDuration = 0.24;
+  const preferredStagger = 0.034;
+  const preferredLastEnd = first + Math.max(total - 1, 0) * preferredStagger + preferredDuration;
+  if (preferredLastEnd <= lastDone) {
+    const start = first + index * preferredStagger;
+    return { start, end: start + preferredDuration };
+  }
+  const duration = Math.min(preferredDuration, (lastDone - first) * 0.55);
+  const stagger = total <= 1 ? 0 : (lastDone - first - duration) / (total - 1);
+  const start = first + index * stagger;
+  return { start, end: start + duration };
 }
 
 function FabricSquare({
@@ -278,15 +296,17 @@ function FabricSquare({
   front: boolean;
   onFront: (id: string) => void;
 }) {
-  const start = 0.32 + index * 0.034;
-  const end = start + 0.24;
+  const { start, end } = emergeTiming(index, total);
   const phone = typeof window !== "undefined" && window.innerWidth < 860;
   const place = rainbowPlace(index, total, phone);
+  const shown = Math.min(start + 0.05, end);
+  const hide = Math.max(0.92, shown + 0.02);
+  const gone = hide + 0.07;
   const y = useTransform(progress, [start, end], [48, place.y]);
   const x = useTransform(progress, [start, end], [0, place.x]);
   const rotate = useTransform(progress, [start, end], [place.spin, place.rotate]);
   const scale = useTransform(progress, [start, end], [0.72, 1]);
-  const opacity = useTransform(progress, [start, start + 0.05, 0.92, 0.99], [0, 1, 1, 0]);
+  const opacity = useTransform(progress, [start, shown, hide, gone], [0, 1, 1, 0]);
   const [moved, setMoved] = useState({ x: 0, y: 0 });
   const [ready, setReady] = useState(false);
   const drag = useRef<{ pointerId: number; x: number; y: number; ox: number; oy: number } | null>(null);
