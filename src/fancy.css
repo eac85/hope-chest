@@ -562,7 +562,7 @@ html.fancy-look [data-slot="select-item"] {
   position: absolute;
   left: 0;
   right: 0;
-  top: 108px;
+  top: 70px;
   z-index: 6;
   display: grid;
   justify-items: center;
@@ -664,6 +664,7 @@ html.fancy-look [data-slot="select-item"] {
   left: 0;
   right: 0;
   bottom: 16px;
+  z-index: 3;
   height: 168px;
   border: 2px solid #4a2e28;
   border-radius: 4px;
@@ -681,30 +682,31 @@ html.fancy-look [data-slot="select-item"] {
 
 .chest-interior {
   position: absolute;
-  inset: 8px 8px auto;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  height: 88px;
-  border-radius: 2px;
+  left: 0;
+  right: 0;
+  top: -26px;
+  z-index: 0;
+  height: 28px;
+  border: 2px solid #4a2e28;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
   background: #fbf7f0;
 }
 
 .chest-lock {
   position: absolute;
   left: 50%;
-  top: 26px;
-  z-index: 3;
+  top: 36px;
+  z-index: 5;
   display: grid;
   justify-items: center;
-  width: 32px;
-  height: 58px;
-  margin-left: -16px;
+  width: 28px;
+  height: 56px;
+  margin-left: -14px;
   padding-top: 8px;
   border: 2px solid #f4efe6;
-  border-radius: 2px;
+  border-radius: 2px 2px 13px 13px;
   background: #7e3b36;
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 78% 70%, 72% 100%, 50% 92%, 28% 100%, 22% 70%, 0 62%);
 }
 
 .chest-keyhole {
@@ -731,19 +733,15 @@ html.fancy-look [data-slot="select-item"] {
   left: 0;
   right: 0;
   top: 28px;
-  z-index: 2;
+  z-index: 4;
   height: 88px;
-  transform-origin: 50% 0%;
-  transform-style: preserve-3d;
 }
 
-.chest-lid-front,
-.chest-lid-under {
+.chest-lid-front {
   position: absolute;
   inset: 0;
   border: 2px solid #4a2e28;
   border-radius: 4px 4px 2px 2px;
-  backface-visibility: hidden;
 }
 
 .chest-lid-front {
@@ -760,11 +758,6 @@ html.fancy-look [data-slot="select-item"] {
   border: 4px solid #4a2e28;
   border-bottom: 0;
   border-radius: 32px 32px 0 0;
-}
-
-.chest-lid-under {
-  background: #7e3b36;
-  transform: rotateX(180deg);
 }
 
 .chest-foot {
@@ -823,6 +816,11 @@ html.fancy-look [data-slot="select-item"] {
 
   .chest-body {
     height: 154px;
+  }
+
+  .chest-interior {
+    top: -22px;
+    height: 24px;
   }
 
   .chest-lid {

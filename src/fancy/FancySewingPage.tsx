@@ -31,11 +31,11 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
     offset: ["start start", "end end"],
   });
 
-  const lidRotate = useTransform(scrollYProgress, [0.06, 0.28], [0, -22]);
-  const lidY = useTransform(scrollYProgress, [0.06, 0.28], [0, -46]);
+  const phone = typeof window !== "undefined" && window.innerWidth < 860;
+  const lidLift = useTransform(scrollYProgress, [0.06, 0.3], [0, phone ? -54 : -52]);
   const lockRotate = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -9, 0]);
   const lockY = useTransform(scrollYProgress, [0.02, 0.06, 0.1], [0, -4, 0]);
-  const interiorOpacity = useTransform(scrollYProgress, [0.14, 0.26, 0.42, 0.54], [0, 1, 1, 0]);
+  const interiorOpacity = useTransform(scrollYProgress, [0.08, 0.2, 0.9, 1], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const heroFade = useTransform(scrollYProgress, [0.9, 1], [1, 0]);
   const [frontId, setFrontId] = useState<string | null>(null);
@@ -117,12 +117,11 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
                   ))
                 )}
               </div>
-              <motion.div className="chest-lid" style={{ rotateX: lidRotate, y: lidY }}>
+              <motion.div className="chest-lid" style={{ y: lidLift }}>
                 <div className="chest-lid-front">
                   <span className="chest-handle" aria-hidden="true" />
                   <ChestFolkLid />
                 </div>
-                <div className="chest-lid-under" />
               </motion.div>
               <span className="chest-foot chest-foot-left" />
               <span className="chest-foot chest-foot-right" />
@@ -198,7 +197,7 @@ function FolkSprig() {
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <FolkDaisy cx={92} cy={98} />
+      <FolkDaisy cx={104} cy={100} />
       <path d="M114 90c-8-8-6-16 2-18c4 6 3 12-2 18Z" />
       <path d="M122 108c-10-2-15-9-11-15c8 2 11 8 11 15Z" />
       <path d="M134 118c-10 0-16-7-12-14c8 2 12 7 12 14Z" />
@@ -247,20 +246,40 @@ function scatter(index: number, salt: number) {
   return wave - Math.floor(wave);
 }
 
-function rainbowPlace(index: number, total: number, phone: boolean) {
+function scatterPlace(index: number, total: number, phone: boolean) {
   const t = total <= 1 ? 0.5 : index / (total - 1);
-  const arc = Math.sin(t * Math.PI);
-  const gap = phone ? 38 : 60;
-  const rise = phone ? 62 : 86;
-  const jitterX = (scatter(index, 1) - 0.5) * (phone ? 14 : 22);
-  const jitterY = (scatter(index, 2) - 0.5) * (phone ? 12 : 18);
-  const jitterR = (scatter(index, 3) - 0.5) * 16;
+  const preferredGap = phone ? 44 : 76;
+  const span = phone ? 292 : 700;
+  const gap = total <= 1 ? preferredGap : Math.min(preferredGap, span / (total - 1));
+  const jitterX = (scatter(index, 1) - 0.5) * (phone ? 26 : 46);
+  const hops = [0.4, 0.06, 0.68, 0.94, 0.05, 0.08, 0.86, 0.1, 0.76];
+  const hop = hops[index % hops.length] + (scatter(index, 2) - 0.5) * 0.06;
+  const near = phone ? -124 : -150;
+  const far = phone ? -214 : -258;
+  const limit = phone ? 148 : 390;
+  const x = Math.max(-limit, Math.min(limit, (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX));
   return {
-    x: (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX,
-    y: (phone ? -198 : -214) - arc * rise + jitterY,
-    rotate: (t - 0.5) * 28 + jitterR,
-    spin: (scatter(index, 4) - 0.5) * 36,
+    x,
+    y: near + Math.max(0, Math.min(1, hop)) * (far - near),
+    rotate: (scatter(index, 3) - 0.5) * (phone ? 22 : 28),
+    spin: (scatter(index, 4) - 0.5) * 44,
   };
+}
+
+function emergeTiming(index: number, total: number) {
+  const first = 0.32;
+  const lastDone = 0.88;
+  const preferredDuration = 0.24;
+  const preferredStagger = 0.034;
+  const preferredLastEnd = first + Math.max(total - 1, 0) * preferredStagger + preferredDuration;
+  if (preferredLastEnd <= lastDone) {
+    const start = first + index * preferredStagger;
+    return { start, end: start + preferredDuration };
+  }
+  const duration = Math.min(preferredDuration, (lastDone - first) * 0.55);
+  const stagger = total <= 1 ? 0 : (lastDone - first - duration) / (total - 1);
+  const start = first + index * stagger;
+  return { start, end: start + duration };
 }
 
 function FabricSquare({
@@ -278,15 +297,17 @@ function FabricSquare({
   front: boolean;
   onFront: (id: string) => void;
 }) {
-  const start = 0.32 + index * 0.034;
-  const end = start + 0.24;
+  const { start, end } = emergeTiming(index, total);
   const phone = typeof window !== "undefined" && window.innerWidth < 860;
-  const place = rainbowPlace(index, total, phone);
-  const y = useTransform(progress, [start, end], [48, place.y]);
+  const place = scatterPlace(index, total, phone);
+  const shown = Math.min(start + 0.05, end);
+  const hide = Math.max(0.92, shown + 0.02);
+  const gone = hide + 0.07;
+  const y = useTransform(progress, [start, end], [phone ? 2 : 4, place.y]);
   const x = useTransform(progress, [start, end], [0, place.x]);
   const rotate = useTransform(progress, [start, end], [place.spin, place.rotate]);
   const scale = useTransform(progress, [start, end], [0.72, 1]);
-  const opacity = useTransform(progress, [start, start + 0.05, 0.92, 0.99], [0, 1, 1, 0]);
+  const opacity = useTransform(progress, [start, shown, hide, gone], [0, 1, 1, 0]);
   const [moved, setMoved] = useState({ x: 0, y: 0 });
   const [ready, setReady] = useState(false);
   const drag = useRef<{ pointerId: number; x: number; y: number; ox: number; oy: number } | null>(null);

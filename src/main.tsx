@@ -6,14 +6,18 @@ import { LookProvider } from "./look";
 import { StoreProvider } from "./store";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <StoreProvider>
-        <LookProvider look="plain">
-          <App />
-        </LookProvider>
-      </StoreProvider>
-    </BrowserRouter>
-  </StrictMode>,
-);
+if (window.location.pathname === "/classic.html") {
+  window.location.replace(`/classic${window.location.search}${window.location.hash}`);
+} else {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <BrowserRouter basename="/classic">
+        <StoreProvider>
+          <LookProvider look="plain">
+            <App />
+          </LookProvider>
+        </StoreProvider>
+      </BrowserRouter>
+    </StrictMode>,
+  );
+}

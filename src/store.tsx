@@ -11,6 +11,7 @@ import { newId } from "./lib/format";
 import type { CanvasItem, Chest, Fabric, Pattern, Project, Stage } from "./types";
 
 const STORAGE_KEY = "hope-chest-v1";
+const NEW_FABRIC_CLEANUP_KEY = "hope-chest-removed-new-fabrics";
 
 type Store = Chest & {
   addProject: (
@@ -31,9 +32,10 @@ type Store = Chest & {
 const StoreContext = createContext<Store | null>(null);
 
 function normalizeChest(chest: Chest): Chest {
+  const fabrics = Array.isArray(chest.fabrics) ? chest.fabrics : SAMPLE_CHEST.fabrics;
   return {
     ...chest,
-    fabrics: chest.fabrics.map((fabric) => {
+    fabrics: fabrics.map((fabric) => {
       if (fabric.design) return withArtwork(fabric);
       const sample = SAMPLE_CHEST.fabrics.find((item) => item.id === fabric.id);
       return withArtwork({
@@ -41,14 +43,37 @@ function normalizeChest(chest: Chest): Chest {
         design: sample?.design ?? defaultDesign(fabric.color),
       });
     }),
+    projects: Array.isArray(chest.projects) ? chest.projects : SAMPLE_CHEST.projects,
+    patterns: Array.isArray(chest.patterns) ? chest.patterns : SAMPLE_CHEST.patterns,
     canvas: Array.isArray(chest.canvas) ? chest.canvas : [],
+  };
+}
+
+function dropUntitledFabrics(chest: Chest): Chest {
+  const removed = new Set(
+    chest.fabrics
+      .filter((fabric) => fabric.name.trim().toLowerCase() === "new fabric")
+      .map((fabric) => fabric.id),
+  );
+  if (removed.size === 0) return chest;
+  return {
+    ...chest,
+    fabrics: chest.fabrics.filter((fabric) => !removed.has(fabric.id)),
+    projects: chest.projects.map((project) =>
+      project.fabricId && removed.has(project.fabricId) ? { ...project, fabricId: null } : project,
+    ),
+    canvas: chest.canvas.filter((item) => item.kind !== "fabric" || !removed.has(item.refId)),
   };
 }
 
 function loadChest(): Chest {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const chest = normalizeChest(raw ? (JSON.parse(raw) as Chest) : SAMPLE_CHEST);
+    let chest = normalizeChest(raw ? (JSON.parse(raw) as Chest) : SAMPLE_CHEST);
+    if (!localStorage.getItem(NEW_FABRIC_CLEANUP_KEY)) {
+      chest = dropUntitledFabrics(chest);
+      localStorage.setItem(NEW_FABRIC_CLEANUP_KEY, "1");
+    }
     saveChest(chest);
     return chest;
   } catch {
