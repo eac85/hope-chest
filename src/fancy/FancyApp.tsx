@@ -82,18 +82,19 @@ export default function FancyApp() {
             className="brand-float"
           >
             <svg className="fancy-mark" viewBox="0 0 36 32" aria-hidden="true">
-              <rect x="3" y="4" width="30" height="11" rx="4" fill="#4a2e28" />
-              <rect x="7" y="6.5" width="3.2" height="1.6" rx="0.8" fill="#c99a4e" />
-              <rect x="25.8" y="6.5" width="3.2" height="1.6" rx="0.8" fill="#c99a4e" />
-              <rect x="3" y="13" width="30" height="15" rx="3" fill="#7e3b36" />
-              <rect x="6.5" y="18.5" width="6.5" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
-              <rect x="14.7" y="18.5" width="6.6" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
-              <rect x="23" y="18.5" width="6.5" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
-              <rect x="14.2" y="10.5" width="7.6" height="9.2" rx="3.6" fill="#c99a4e" />
-              <circle cx="18" cy="14.2" r="1.15" fill="#4a2e28" />
-              <rect x="17.35" y="14.8" width="1.3" height="2.3" rx="0.6" fill="#4a2e28" />
-              <rect x="7" y="27.2" width="4.2" height="2.4" rx="1" fill="#4a2e28" />
-              <rect x="24.8" y="27.2" width="4.2" height="2.4" rx="1" fill="#4a2e28" />
+              <path d="M13.2 5.2c0-3.2 9.6-3.2 9.6 0" fill="none" stroke="#4a2e28" strokeWidth="1.8" strokeLinecap="round" />
+              <rect x="3" y="6" width="30" height="9" rx="1.2" fill="#4a2e28" />
+              <path d="M7 11.2c4.4-2.4 8.6-2.4 11-0.4c2.4-2 6.6-2 11 0.4" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
+              <rect x="3" y="14.2" width="30" height="14.4" rx="1.2" fill="#7e3b36" />
+              <path d="M6 18.2h24" stroke="#f4efe6" strokeWidth="1" />
+              <path d="M8.2 23.6c3.4 2.4 6.4 2.6 9.4 0.4M18.4 24c3 2.2 6 2 9.4-0.4" fill="none" stroke="#f4efe6" strokeWidth="1.1" strokeLinecap="round" />
+              <circle cx="10.2" cy="22.2" r="1.5" fill="#f4efe6" />
+              <circle cx="25.8" cy="22.2" r="1.5" fill="#f4efe6" />
+              <path d="M27.4 24.2c1.6-.2 2.6.8 2.4 2.2l-1.4 1.6h-1.6l.4 1.6h-1.4l-.4-1.4-.8.8h-1l.8-1.6c-.8-.2-1.2-1.2-.8-2 .4-.8 1.4-1.2 2.2-.8Z" fill="#f4efe6" />
+              <rect x="15.4" y="13.4" width="5.2" height="8.4" rx="1.2" fill="#7e3b36" stroke="#f4efe6" strokeWidth="1" />
+              <circle cx="18" cy="16.4" r="0.8" fill="#f4efe6" />
+              <rect x="7" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
+              <rect x="24.8" y="28" width="4.2" height="2.2" rx="0.6" fill="#4a2e28" />
             </svg>
           </Float>
           <span className="fancy-word">Hope Chest</span>

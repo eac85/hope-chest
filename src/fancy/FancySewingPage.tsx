@@ -95,19 +95,7 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
             <div className="chest">
               <div className="chest-body">
                 <motion.div className="chest-interior" style={{ opacity: interiorOpacity }} />
-                <div className="chest-panels" aria-hidden="true">
-                  <span className="chest-panel">
-                    <ChestEngraving side="left" />
-                  </span>
-                  <span className="chest-panel chest-panel-center">
-                    <ChestEngraving side="center" />
-                  </span>
-                  <span className="chest-panel">
-                    <ChestEngraving side="right" />
-                  </span>
-                </div>
-                <span className="chest-corner chest-corner-left" aria-hidden="true" />
-                <span className="chest-corner chest-corner-right" aria-hidden="true" />
+                <ChestFolkFront />
                 <motion.div className="chest-lock" style={{ y: lockY, rotate: lockRotate }}>
                   <span className="chest-keyhole" />
                 </motion.div>
@@ -131,9 +119,8 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
               </div>
               <motion.div className="chest-lid" style={{ rotateX: lidRotate, y: lidY }}>
                 <div className="chest-lid-front">
-                  <span className="chest-lid-panel" aria-hidden="true">
-                    <ChestEngraving side="lid" />
-                  </span>
+                  <span className="chest-handle" aria-hidden="true" />
+                  <ChestFolkLid />
                 </div>
                 <div className="chest-lid-under" />
               </motion.div>
@@ -151,39 +138,80 @@ export function FancySewingPage({ onHeroActive }: FancySewingPageProps) {
   );
 }
 
-function ChestEngraving({ side }: { side: "left" | "center" | "right" | "lid" }) {
-  if (side === "lid") {
-    return (
-      <svg className="chest-engrave" viewBox="0 0 220 48" aria-hidden="true">
-        <path d="M18 30c18-16 36-16 54 0M148 30c18-16 36-16 54 0" />
-        <path d="M86 28c8-10 16-14 24-14s16 4 24 14" />
-        <circle cx="110" cy="16" r="3.5" />
-        <path d="M28 36h28M164 36h28" />
-      </svg>
-    );
-  }
-
-  if (side === "center") {
-    return (
-      <svg className="chest-engrave" viewBox="0 0 120 64" aria-hidden="true">
-        <path d="M16 18h88M16 46h88" />
-        <path d="M60 22c-8 6-8 14 0 20c8-6 8-14 0-20Z" />
-        <path d="M44 32h10M66 32h10" />
-        <circle cx="60" cy="32" r="2.4" />
-      </svg>
-    );
-  }
-
-  const flip = side === "right";
+function ChestFolkLid() {
   return (
-    <svg className="chest-engrave" viewBox="0 0 90 64" aria-hidden="true" style={flip ? { transform: "scaleX(-1)" } : undefined}>
-      <path d="M18 48c10-22 24-30 40-28" />
-      <path d="M28 46c2-10 8-16 16-18" />
-      <path d="M22 34c8 1 12 6 12 12" />
-      <path d="M40 28c7 2 11 8 10 15" />
-      <path d="M52 24c6 4 8 10 6 16" />
-      <circle cx="20" cy="46" r="2.2" />
+    <svg className="chest-folk" viewBox="0 0 420 92" aria-hidden="true">
+      <g fill="#f4efe6" stroke="#f4efe6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M48 62c46-28 92-30 162-8c70-22 116-20 162 8" fill="none" strokeWidth="2.4" />
+        <path d="M210 54c-8-12-6-22 0-28c6 6 8 16 0 28Z" stroke="none" />
+        <path d="M198 56c-14-6-22-4-28 4c10 4 20 2 28-4Z" stroke="none" />
+        <path d="M222 56c14-6 22-4 28 4c-10 4-20 2-28-4Z" stroke="none" />
+        <ellipse cx="92" cy="48" rx="16" ry="7" transform="rotate(-18 92 48)" stroke="none" />
+        <ellipse cx="128" cy="42" rx="15" ry="6.5" transform="rotate(-12 128 42)" stroke="none" />
+        <ellipse cx="292" cy="42" rx="15" ry="6.5" transform="rotate(12 292 42)" stroke="none" />
+        <ellipse cx="328" cy="48" rx="16" ry="7" transform="rotate(18 328 48)" stroke="none" />
+      </g>
     </svg>
+  );
+}
+
+function ChestFolkFront() {
+  return (
+    <svg className="chest-folk" viewBox="0 0 420 176" aria-hidden="true">
+      <g fill="none" stroke="#f4efe6" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M22 34h376" />
+        <path d="M28 48h74M124 48h58M238 48h58M318 48h74" />
+        <path d="M22 62h376" />
+        <path d="M28 158h88M166 160h88M304 158h88" />
+      </g>
+      <g fill="#f4efe6">
+        <FolkSprig />
+        <g transform="translate(420 0) scale(-1 1)">
+          <FolkSprig />
+        </g>
+        <path d="M210 128c-8-10-8-20 0-28c8 8 8 18 0 28Z" />
+        <path d="M198 136c-12-2-20-10-18-18c10 0 16 8 18 18Z" />
+        <path d="M222 136c12-2 20-10 18-18c-10 0-16 8-18 18Z" />
+        <path d="M210 140c-8 8-8 16 0 22c8-6 8-14 0-22Z" />
+        <circle cx="210" cy="136" r="4.2" />
+        <path d="M168 108c-8-2-12-10-8-16c8 2 12 8 8 16Z" />
+        <path d="M252 108c8-2 12-10 8-16c-8 2-12 8-8 16Z" />
+        <circle cx="78" cy="96" r="2.2" />
+        <circle cx="118" cy="128" r="2.2" />
+        <circle cx="156" cy="112" r="2" />
+        <circle cx="342" cy="96" r="2.2" />
+        <circle cx="302" cy="128" r="2.2" />
+        <circle cx="264" cy="112" r="2" />
+        <path d="M348 118c-10-2-16-12-12-22c4-8 14-12 22-8c8 4 10 14 4 20c10-2 18 4 20 12l-8 16-12 2 4 14-10 4-8-16-8 10-8-2 8-14Z" />
+        <circle cx="364" cy="92" r="2.4" fill="#7e3b36" />
+        <path d="M352 128c8-8 16-14 22-20" fill="none" stroke="#7e3b36" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+function FolkSprig() {
+  return (
+    <g fill="#f4efe6">
+      <path
+        d="M198 122c-36 8-68-4-92-28c-14-14-34-22-52-20"
+        fill="none"
+        stroke="#f4efe6"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle cx="52" cy="78" r="7" />
+      <path d="M52 64v-7M52 99v7M38 78h-7M73 78h7M42 68l-5-5M62 88l5 5M42 88l-5 5M62 68l5-5" fill="none" stroke="#f4efe6" strokeWidth="2" strokeLinecap="round" />
+      <path d="M78 96c-10-10-8-20 2-22c6 8 4 16-2 22Z" />
+      <path d="M92 108c-12-4-16-14-10-20c10 4 12 12 10 20Z" />
+      <path d="M108 116c-12 0-18-8-14-16c10 2 14 8 14 16Z" />
+      <path d="M86 104c2-12 10-18 18-16c-2 10-8 16-18 16Z" />
+      <path d="M118 96c-2-12 6-20 16-18c0 10-6 16-16 18Z" />
+      <path d="M104 88c8-10 8-20 2-26c-8 8-8 18-2 26Z" />
+      <circle cx="104" cy="96" r="3.4" fill="#7e3b36" />
+      <path d="M136 118c8-14 20-18 30-12c-4 10-14 16-30 12Z" />
+      <path d="M148 104c-2-10 6-18 14-16c2 8-4 14-14 16Z" />
+    </g>
   );
 }
 
