@@ -1,5 +1,4 @@
 import VerticalCutReveal from "@/components/fancy/text/vertical-cut-reveal";
-import VariableFontHoverByLetter from "@/components/fancy/text/variable-font-hover-by-letter";
 import { useLook, usePrefersReducedMotion } from "../look";
 
 export function PageTitle({ children }: { children: string }) {
@@ -25,22 +24,5 @@ export function PageTitle({ children }: { children: string }) {
 }
 
 export function SectionTitle({ children }: { children: string }) {
-  const look = useLook();
-  const reduced = usePrefersReducedMotion();
-
-  if (look !== "fancy" || reduced) {
-    return <h2 className="section-title">{children}</h2>;
-  }
-
-  return (
-    <h2 className="section-title">
-      <VariableFontHoverByLetter
-        label={children}
-        fromFontVariationSettings="'wght' 600"
-        toFontVariationSettings="'wght' 800"
-        staggerDuration={0.02}
-        className="section-title-hover"
-      />
-    </h2>
-  );
+  return <h2 className="section-title">{children}</h2>;
 }

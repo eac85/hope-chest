@@ -24,7 +24,8 @@ html.fancy-look {
 
 html.fancy-look,
 html.fancy-look body {
-  font-family: "Space Grotesk", Outfit, system-ui, sans-serif;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 18px;
   background-color: #16110f;
   background-image:
     radial-gradient(#c99a4e22 1px, transparent 1.2px);
@@ -70,10 +71,10 @@ html.fancy-look body {
 }
 
 .fancy-word {
-  font-family: Syne, "Space Grotesk", sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: #f6efe3;
 }
 
@@ -82,15 +83,15 @@ html.fancy-look body {
 .fancy [data-slot="card-title"],
 .fancy .plan-chip strong,
 .fancy .column-head {
-  font-family: Syne, "Space Grotesk", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-family: "Jersey 15", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: #f0d7a2;
 }
 
 .fancy .page-title {
-  font-size: 36px;
-  line-height: 1.15;
+  font-size: 42px;
+  line-height: 1.05;
   padding-bottom: 0.08em;
   text-shadow: 0 0 24px #c99a4e55;
 }
@@ -259,8 +260,8 @@ html.fancy-look [data-slot="select-item"] {
 }
 
 .fancy [data-slot="label"] {
-  font-family: Syne, "Space Grotesk", sans-serif;
-  letter-spacing: -0.02em;
+  font-family: "Jersey 15", sans-serif;
+  letter-spacing: 0.02em;
   color: #f0d7a2;
 }
 
@@ -414,7 +415,7 @@ html.fancy-look [data-slot="select-item"] {
 
 @media (max-width: 859px) {
   .fancy-word {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .fancy-mark {
