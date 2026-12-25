@@ -18,10 +18,11 @@ type Store = Chest & {
     name: string,
     details?: Partial<Pick<Project, "fabricId" | "patternId" | "yardsNeeded" | "stage">>,
   ) => Project;
-  addFabric: (name: string) => Fabric;
+  addFabric: (draft: Omit<Fabric, "id" | "svg">) => Fabric;
   addPattern: (name: string) => Pattern;
   updateProject: (id: string, patch: Partial<Project>) => void;
   updateFabric: (id: string, patch: Partial<Fabric>) => void;
+  removeFabric: (id: string) => void;
   updatePattern: (id: string, patch: Partial<Pattern>) => void;
   moveProject: (id: string, stage: Stage) => void;
   addCanvasItem: (kind: CanvasItem["kind"], refId: string, x: number, y: number) => CanvasItem;
@@ -112,15 +113,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         commit({ ...chest, projects: [project, ...chest.projects] });
         return project;
       },
-      addFabric(name) {
+      addFabric(draft) {
         const fabric = withArtwork({
+          ...draft,
           id: newId(),
-          name,
-          kind: "woven",
-          widthIn: 45,
-          pieces: [1],
-          color: "#476170",
-          design: defaultDesign("#476170"),
+          name: draft.name.trim(),
         });
         commit({ ...chest, fabrics: [fabric, ...chest.fabrics] });
         return fabric;
@@ -151,6 +148,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           fabrics: chest.fabrics.map((fabric) =>
             fabric.id === id ? withArtwork({ ...fabric, ...patch }) : fabric,
           ),
+        });
+      },
+      removeFabric(id) {
+        commit({
+          ...chest,
+          fabrics: chest.fabrics.filter((fabric) => fabric.id !== id),
+          projects: chest.projects.map((project) =>
+            project.fabricId === id ? { ...project, fabricId: null } : project,
+          ),
+          canvas: chest.canvas.filter((item) => item.kind !== "fabric" || item.refId !== id),
         });
       },
       updatePattern(id, patch) {

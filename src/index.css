@@ -263,6 +263,23 @@ p {
   border-bottom: 2px solid var(--border);
 }
 
+.yard-stepper {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.fabric-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fabric-unsaved {
+  margin: -8px 0 12px;
+}
+
 .detail-swatch {
   height: 148px;
   border: 2px solid var(--border);
