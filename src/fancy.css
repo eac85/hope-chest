@@ -54,7 +54,8 @@ html.fancy-look button {
 }
 
 .fancy .topbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 4;
   border-bottom: 0;
 }
@@ -495,21 +496,110 @@ html.fancy-look [data-slot="select-item"] {
   }
 }
 
+.fancy.is-hero .topbar,
+.fancy.is-hero .fancy-divider,
+.fancy.is-hero .nav-phone {
+  visibility: hidden;
+}
+
+.fancy .main.landing {
+  width: 100%;
+  padding: 0;
+}
+
 .chest-landing {
   display: grid;
-  gap: 4px;
+}
+
+.chest-hero {
+  height: 320vh;
+}
+
+.chest-hero-pin {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 100vh;
+  padding: 28px 16px 40px;
+  background-color: #f4efe6;
+  background-image: radial-gradient(#c99a4e33 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.chest-hero-brand,
+.chest-hero-hint {
+  margin: 0;
+  font-family: "Jersey 15", sans-serif;
+  letter-spacing: 0.04em;
+  color: #7e3b36;
+}
+
+.chest-hero-brand {
+  font-size: 34px;
+}
+
+.chest-hero-hint {
+  font-size: 20px;
+  color: #6e4e45;
 }
 
 .chest-scene {
   perspective: 1200px;
   perspective-origin: 50% 42%;
   width: min(460px, 100%);
-  height: 318px;
-  margin: 8px auto 0;
+  height: 360px;
+  margin: 0 auto;
   display: grid;
   align-items: end;
   justify-items: center;
   overflow: visible;
+}
+
+.chest-emerge {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.chest-slip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: min(240px, 62vw);
+  min-height: 54px;
+  margin-left: calc(min(240px, 62vw) / -2);
+  padding: 10px 14px;
+  border: 1px solid #c99a4e88;
+  border-radius: 16px;
+  background: #fbf7f0;
+  color: #4a2e28;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 20px;
+  text-align: center;
+  box-shadow: 0 10px 22px #4a2e2814;
+}
+
+.sewing-normal {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 36px 16px 120px;
+}
+
+@media (min-width: 860px) {
+  .sewing-normal {
+    padding: 28px 20px 48px;
+  }
 }
 
 .chest {
@@ -648,12 +738,8 @@ html.fancy-look [data-slot="select-item"] {
   right: 28px;
 }
 
-.chest-reveal {
-  width: 100%;
-}
-
-.fancy .chest-landing .stack > *,
-.fancy .chest-landing [data-slot="card"].bg-secondary-background {
+.fancy .sewing-normal .stack > *,
+.fancy .sewing-normal [data-slot="card"].bg-secondary-background {
   animation: none;
 }
 
@@ -663,7 +749,21 @@ html.fancy-look [data-slot="select-item"] {
   }
 
   .chest-scene {
-    height: 292px;
+    height: 332px;
+  }
+
+  .chest-hero-brand {
+    font-size: 28px;
+  }
+
+  .chest-slip {
+    width: min(220px, 72vw);
+    margin-left: calc(min(220px, 72vw) / -2);
+    font-size: 18px;
+  }
+
+  .sewing-normal {
+    padding-bottom: 120px;
   }
 
   .chest {
@@ -700,8 +800,8 @@ html.fancy-look [data-slot="select-item"] {
   .fancy .detail-swatch,
   .fancy .plan-canvas,
   .fancy [data-slot="card"].bg-secondary-background,
-  .fancy .chest-landing .stack > *,
-  .fancy .chest-landing [data-slot="card"].bg-secondary-background {
+  .fancy .sewing-normal .stack > *,
+  .fancy .sewing-normal [data-slot="card"].bg-secondary-background {
     animation: none;
   }
 

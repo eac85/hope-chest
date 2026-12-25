@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Float from "../components/fancy/blocks/float";
 import ElasticLine from "../components/fancy/physics/elastic-line";
@@ -47,6 +48,11 @@ export default function FancyApp() {
   const reduced = usePrefersReducedMotion();
   const onFabric = location.pathname.startsWith("/fabric");
   const onPatterns = location.pathname.startsWith("/patterns");
+  const [heroActive, setHeroActive] = useState(location.pathname === "/" && !reduced);
+
+  useEffect(() => {
+    setHeroActive(location.pathname === "/" && !reduced);
+  }, [location.pathname, reduced]);
 
   function add() {
     if (onFabric) {
@@ -66,8 +72,8 @@ export default function FancyApp() {
   const addLabel = onFabric ? "Add fabric" : onPatterns ? "Add pattern" : "New project";
 
   return (
-    <div className="app fancy">
-      <header className="topbar">
+    <div className={`app fancy${heroActive ? " is-hero" : ""}`}>
+      <header className="topbar" aria-hidden={heroActive} inert={heroActive}>
         <NavLink to="/" className="brand">
           <Float
             speed={0.32}
@@ -117,7 +123,11 @@ export default function FancyApp() {
         <motion.main
           key={location.pathname}
           className={
-            location.pathname === "/board" || location.pathname === "/plan" ? "main wide" : "main"
+            location.pathname === "/board" || location.pathname === "/plan"
+              ? "main wide"
+              : location.pathname === "/"
+                ? "main landing"
+                : "main"
           }
           initial={
             reduced
@@ -131,7 +141,7 @@ export default function FancyApp() {
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
           <Routes location={location}>
-            <Route path="/" element={<FancySewingPage />} />
+            <Route path="/" element={<FancySewingPage onHeroActive={setHeroActive} />} />
             <Route path="/board" element={<BoardPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/patterns" element={<PatternsPage />} />
@@ -143,7 +153,7 @@ export default function FancyApp() {
         </motion.main>
       </AnimatePresence>
 
-      <nav className="nav-phone">
+      <nav className="nav-phone" aria-hidden={heroActive} inert={heroActive}>
         {LINKS.map((link) => (
           <NavLink
             key={link.to}
