@@ -550,7 +550,7 @@ html.fancy-look [data-slot="select-item"] {
   perspective: 1200px;
   perspective-origin: 50% 42%;
   width: min(460px, 100%);
-  height: 400px;
+  height: 460px;
   margin: 0 auto;
   display: grid;
   align-items: end;
@@ -631,6 +631,13 @@ html.fancy-look [data-slot="select-item"] {
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: none;
+  opacity: 0;
+}
+
+.chest-square:hover .chest-square-name,
+.chest-square:focus-visible .chest-square-name,
+.chest-square.is-front .chest-square-name {
+  opacity: 1;
 }
 
 .sewing-normal {
@@ -787,7 +794,7 @@ html.fancy-look [data-slot="select-item"] {
   }
 
   .chest-scene {
-    height: 430px;
+    height: 470px;
   }
 
   .chest-hero-brand {

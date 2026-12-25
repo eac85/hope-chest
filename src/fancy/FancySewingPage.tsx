@@ -215,6 +215,27 @@ function FolkSprig() {
   );
 }
 
+function scatter(index: number, salt: number) {
+  const wave = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
+  return wave - Math.floor(wave);
+}
+
+function rainbowPlace(index: number, total: number, phone: boolean) {
+  const t = total <= 1 ? 0.5 : index / (total - 1);
+  const arc = Math.sin(t * Math.PI);
+  const gap = phone ? 38 : 60;
+  const rise = phone ? 62 : 86;
+  const jitterX = (scatter(index, 1) - 0.5) * (phone ? 14 : 22);
+  const jitterY = (scatter(index, 2) - 0.5) * (phone ? 12 : 18);
+  const jitterR = (scatter(index, 3) - 0.5) * 16;
+  return {
+    x: (t - 0.5) * gap * Math.max(total - 1, 0) + jitterX,
+    y: (phone ? -198 : -214) - arc * rise + jitterY,
+    rotate: (t - 0.5) * 28 + jitterR,
+    spin: (scatter(index, 4) - 0.5) * 36,
+  };
+}
+
 function FabricSquare({
   fabric,
   progress,
@@ -233,16 +254,10 @@ function FabricSquare({
   const start = 0.34 + index * 0.025;
   const end = start + 0.12;
   const phone = typeof window !== "undefined" && window.innerWidth < 860;
-  const columns = phone ? (total > 4 ? Math.ceil(total / 2) : Math.max(total, 1)) : Math.max(total, 1);
-  const row = Math.floor(index / columns);
-  const col = index % columns;
-  const rows = Math.ceil(total / columns);
-  const gapX = phone ? 62 : 82;
-  const gapY = phone ? 78 : 96;
-  const settledX = (col - (columns - 1) / 2) * gapX;
-  const settledY = (phone ? -210 : -232) - (rows - 1 - row) * gapY;
-  const y = useTransform(progress, [start, end], [48, settledY]);
-  const x = useTransform(progress, [start, end], [0, settledX]);
+  const place = rainbowPlace(index, total, phone);
+  const y = useTransform(progress, [start, end], [48, place.y]);
+  const x = useTransform(progress, [start, end], [0, place.x]);
+  const rotate = useTransform(progress, [start, end], [place.spin, place.rotate]);
   const scale = useTransform(progress, [start, end], [0.72, 1]);
   const opacity = useTransform(progress, [start, start + 0.04, 0.86, 0.98], [0, 1, 1, 0]);
   const [moved, setMoved] = useState({ x: 0, y: 0 });
@@ -264,11 +279,11 @@ function FabricSquare({
   return (
     <motion.div
       className="chest-square-slot"
-      style={{ x, y, scale, opacity, zIndex: front ? 20 : index + 1 }}
+      style={{ x, y, rotate, scale, opacity, zIndex: front ? 20 : index + 1 }}
     >
       <button
         type="button"
-        className="chest-square"
+        className={`chest-square${front ? " is-front" : ""}`}
         aria-label={`${fabric.name} fabric square`}
         disabled={!ready}
         style={{ transform: `translate(${moved.x}px, ${moved.y}px)` }}
