@@ -54,18 +54,22 @@ export default function FancyApp() {
     setHeroActive(location.pathname === "/" && !reduced);
   }, [location.pathname, reduced]);
 
-  function add() {
+  async function add() {
     if (onFabric) {
       navigate("/fabric/new");
       return;
     }
-    if (onPatterns) {
-      const pattern = store.addPattern("New pattern");
-      navigate(`/patterns/${pattern.id}`);
+    try {
+      if (onPatterns) {
+        const pattern = await store.addPattern("New pattern");
+        navigate(`/patterns/${pattern.id}`);
+        return;
+      }
+      const project = await store.addProject("New project");
+      navigate(`/projects/${project.id}`);
+    } catch {
       return;
     }
-    const project = store.addProject("New project");
-    navigate(`/projects/${project.id}`);
   }
 
   const addLabel = onFabric ? "Add fabric" : onPatterns ? "Add pattern" : "New project";

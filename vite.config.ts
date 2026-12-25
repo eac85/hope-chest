@@ -47,6 +47,16 @@ function appRoutes(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), appRoutes()],
+  server: {
+    proxy: {
+      "/api": "http://127.0.0.1:8080",
+    },
+  },
+  preview: {
+    proxy: {
+      "/api": "http://127.0.0.1:8080",
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(rootDir, "./src"),

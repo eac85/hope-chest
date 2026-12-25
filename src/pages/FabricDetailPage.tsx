@@ -85,7 +85,7 @@ export function FabricDetailPage() {
     patch({ pieces: [yards] });
   }
 
-  function save() {
+  async function save() {
     if (!draft || !canSave) return;
     const next = {
       name: draft.name.trim(),
@@ -96,8 +96,12 @@ export function FabricDetailPage() {
       design: draft.design,
     };
     if (isNew) {
-      const fabric = store.addFabric(next);
-      navigate(`/fabric/${fabric.id}`, { replace: true });
+      try {
+        const fabric = await store.addFabric(next);
+        navigate(`/fabric/${fabric.id}`, { replace: true });
+      } catch {
+        return;
+      }
       return;
     }
     if (saved) {

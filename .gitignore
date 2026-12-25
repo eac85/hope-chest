@@ -3,3 +3,5 @@ dist
 .DS_Store
 *.local
 *.tsbuildinfo
+api/target
+api/data

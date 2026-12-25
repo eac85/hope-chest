@@ -115,26 +115,40 @@ export function PlanPage() {
     setPaletteDrag({ ...paletteDrag, x: event.clientX, y: event.clientY });
   }
 
-  function endPaletteDrag(event: PointerEvent<HTMLButtonElement>) {
+  async function endPaletteDrag(event: PointerEvent<HTMLButtonElement>) {
     if (!paletteDrag) return;
     const moved = Math.hypot(event.clientX - paletteDrag.startX, event.clientY - paletteDrag.startY);
     if (moved < 8) {
-      addFromPalette(paletteDrag.kind, paletteDrag.refId);
+      try {
+        await addFromPalette(paletteDrag.kind, paletteDrag.refId);
+      } catch {
+        setPaletteDrag(null);
+        return;
+      }
       setPaletteDrag(null);
       return;
     }
     const point = canvasPoint(event.clientX, event.clientY);
     if (point?.inside) {
-      const item = store.addCanvasItem(paletteDrag.kind, paletteDrag.refId, point.x, point.y);
-      setSelectedId(item.id);
+      try {
+        const item = await store.addCanvasItem(paletteDrag.kind, paletteDrag.refId, point.x, point.y);
+        setSelectedId(item.id);
+      } catch {
+        setPaletteDrag(null);
+        return;
+      }
     }
     setPaletteDrag(null);
   }
 
-  function addFromPalette(kind: CanvasItem["kind"], refId: string) {
+  async function addFromPalette(kind: CanvasItem["kind"], refId: string) {
     const offset = (store.canvas.length % 5) * 18;
-    const item = store.addCanvasItem(kind, refId, 24 + offset, 24 + offset);
-    setSelectedId(item.id);
+    try {
+      const item = await store.addCanvasItem(kind, refId, 24 + offset, 24 + offset);
+      setSelectedId(item.id);
+    } catch {
+      return;
+    }
   }
 
   function startMove(event: PointerEvent<HTMLDivElement>, item: CanvasItem) {
@@ -166,14 +180,18 @@ export function PlanPage() {
     setDraft(null);
   }
 
-  function makePair(fabric: Fabric, pattern: Pattern) {
-    const project = store.addProject(`${fabric.name} ${pattern.name.toLowerCase()}`, {
-      fabricId: fabric.id,
-      patternId: pattern.id,
-      yardsNeeded: pattern.yardage,
-      stage: "Planning",
-    });
-    navigate(`/projects/${project.id}`);
+  async function makePair(fabric: Fabric, pattern: Pattern) {
+    try {
+      const project = await store.addProject(`${fabric.name} ${pattern.name.toLowerCase()}`, {
+        fabricId: fabric.id,
+        patternId: pattern.id,
+        yardsNeeded: pattern.yardage,
+        stage: "Planning",
+      });
+      navigate(`/projects/${project.id}`);
+    } catch {
+      return;
+    }
   }
 
   const ghostFabric =
