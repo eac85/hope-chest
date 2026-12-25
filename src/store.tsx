@@ -8,18 +8,24 @@ import {
 import { SAMPLE_CHEST } from "./data";
 import { defaultDesign, withArtwork } from "./lib/fabric-design";
 import { newId } from "./lib/format";
-import type { Chest, Fabric, Pattern, Project, Stage } from "./types";
+import type { CanvasItem, Chest, Fabric, Pattern, Project, Stage } from "./types";
 
 const STORAGE_KEY = "hope-chest-v1";
 
 type Store = Chest & {
-  addProject: (name: string) => Project;
+  addProject: (
+    name: string,
+    details?: Partial<Pick<Project, "fabricId" | "patternId" | "yardsNeeded" | "stage">>,
+  ) => Project;
   addFabric: (name: string) => Fabric;
   addPattern: (name: string) => Pattern;
   updateProject: (id: string, patch: Partial<Project>) => void;
   updateFabric: (id: string, patch: Partial<Fabric>) => void;
   updatePattern: (id: string, patch: Partial<Pattern>) => void;
   moveProject: (id: string, stage: Stage) => void;
+  addCanvasItem: (kind: CanvasItem["kind"], refId: string, x: number, y: number) => CanvasItem;
+  moveCanvasItem: (id: string, x: number, y: number) => void;
+  removeCanvasItem: (id: string) => void;
 };
 
 const StoreContext = createContext<Store | null>(null);
@@ -35,6 +41,7 @@ function normalizeChest(chest: Chest): Chest {
         design: sample?.design ?? defaultDesign(fabric.color),
       });
     }),
+    canvas: Array.isArray(chest.canvas) ? chest.canvas : [],
   };
 }
 
@@ -66,14 +73,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     return {
       ...chest,
-      addProject(name) {
+      addProject(name, details) {
         const project: Project = {
           id: newId(),
           name,
-          fabricId: null,
-          patternId: null,
-          yardsNeeded: null,
-          stage: "To do",
+          fabricId: details?.fabricId ?? null,
+          patternId: details?.patternId ?? null,
+          yardsNeeded: details?.yardsNeeded ?? null,
+          stage: details?.stage ?? "To do",
           nextStep: "",
           stuckReason: "",
         };
@@ -135,6 +142,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           projects: chest.projects.map((project) =>
             project.id === id ? { ...project, stage } : project,
           ),
+        });
+      },
+      addCanvasItem(kind, refId, x, y) {
+        const item: CanvasItem = { id: newId(), kind, refId, x, y };
+        commit({ ...chest, canvas: [...chest.canvas, item] });
+        return item;
+      },
+      moveCanvasItem(id, x, y) {
+        commit({
+          ...chest,
+          canvas: chest.canvas.map((item) => (item.id === id ? { ...item, x, y } : item)),
+        });
+      },
+      removeCanvasItem(id) {
+        commit({
+          ...chest,
+          canvas: chest.canvas.filter((item) => item.id !== id),
         });
       },
     };

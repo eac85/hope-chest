@@ -246,4 +246,5 @@ export const SAMPLE_CHEST: Chest = {
       stuckReason: "",
     },
   ],
+  canvas: [],
 };

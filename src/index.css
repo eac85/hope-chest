@@ -361,11 +361,190 @@ p {
   position: sticky;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   background: var(--secondary-background);
   border-top: 2px solid var(--border);
+}
+
+.nav-phone [data-slot="button"] {
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 12px;
+}
+
+.plan-lead {
+  margin: -8px 0 16px;
+  color: var(--muted);
+}
+
+.plan-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.plan-palette {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.plan-tray {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 4px 10px 2px;
+}
+
+.plan-chip {
+  flex: 0 0 132px;
+  display: grid;
+  gap: 6px;
+  padding: 0 0 8px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  background: var(--secondary-background);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-align: left;
+  cursor: grab;
+  touch-action: pan-x;
+}
+
+.plan-chip span,
+.plan-chip strong {
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.plan-chip strong {
+  font-family: Caprasimo, Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--oxblood);
+}
+
+.plan-chip-pattern {
+  align-content: center;
+  padding-top: 10px;
+}
+
+.plan-chip-swatch,
+.plan-piece-swatch {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border-bottom: 2px solid var(--border);
+}
+
+.plan-chip-pattern {
+  min-height: 68px;
+}
+
+.plan-stage {
+  display: grid;
+  gap: 16px;
+}
+
+.plan-canvas {
+  position: relative;
+  min-height: 420px;
+  background-color: var(--shelf);
+  background-image:
+    linear-gradient(#2a181414 1px, transparent 1px),
+    linear-gradient(90deg, #2a181414 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.plan-canvas.is-ready {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.plan-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.plan-piece {
+  position: absolute;
+  width: 168px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 1;
+}
+
+.plan-piece.is-selected {
+  z-index: 2;
+}
+
+.plan-piece [data-slot="card-title"] {
+  font-size: 18px;
+}
+
+.plan-remove {
+  margin-top: 8px;
+}
+
+.plan-ghost {
+  position: fixed;
+  z-index: 20;
+  width: 132px;
+  display: grid;
+  gap: 6px;
+  padding-bottom: 8px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  background: var(--secondary-background);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  transform: translate(-50%, -30%);
+}
+
+.plan-ghost span,
+.plan-ghost strong {
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+@media (min-width: 860px) {
+  .plan-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .plan-palette {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .plan-tray {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+
+  .plan-chip {
+    flex: none;
+    width: 100%;
+  }
+
+  .plan-canvas {
+    min-height: 520px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

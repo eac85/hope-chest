@@ -8,6 +8,7 @@ import { FabricDetailPage } from "./pages/FabricDetailPage";
 import { FabricPage } from "./pages/FabricPage";
 import { PatternDetailPage } from "./pages/PatternDetailPage";
 import { PatternsPage } from "./pages/PatternsPage";
+import { PlanPage } from "./pages/PlanPage";
 import { ProjectPage } from "./pages/ProjectPage";
 import { SewingPage } from "./pages/SewingPage";
 import { useStore } from "./store";
@@ -15,6 +16,7 @@ import { useStore } from "./store";
 const LINKS = [
   { to: "/", label: "Sewing" },
   { to: "/board", label: "Board" },
+  { to: "/plan", label: "Plan" },
   { to: "/patterns", label: "Patterns" },
   { to: "/fabric", label: "Fabric" },
 ];
@@ -77,10 +79,15 @@ export default function App() {
         </Button>
       </header>
 
-      <main className={location.pathname === "/board" ? "main wide" : "main"}>
+      <main
+        className={
+          location.pathname === "/board" || location.pathname === "/plan" ? "main wide" : "main"
+        }
+      >
         <Routes>
           <Route path="/" element={<SewingPage />} />
           <Route path="/board" element={<BoardPage />} />
+          <Route path="/plan" element={<PlanPage />} />
           <Route path="/patterns" element={<PatternsPage />} />
           <Route path="/patterns/:id" element={<PatternDetailPage />} />
           <Route path="/fabric" element={<FabricPage />} />

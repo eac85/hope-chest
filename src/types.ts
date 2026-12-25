@@ -55,8 +55,17 @@ export type Fabric = {
   svg: string;
 };
 
+export type CanvasItem = {
+  id: string;
+  kind: "fabric" | "pattern";
+  refId: string;
+  x: number;
+  y: number;
+};
+
 export type Chest = {
   projects: Project[];
   patterns: Pattern[];
   fabrics: Fabric[];
+  canvas: CanvasItem[];
 };

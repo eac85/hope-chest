@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { fabricPatternId, fabricSvgMarkup, normalizeDesign } from "../lib/fabric-design";
 import type { Fabric } from "../types";
 
@@ -9,7 +10,7 @@ export function FabricSwatch({
   className?: string;
 }) {
   const design = normalizeDesign(fabric.design, fabric.color);
-  const patternId = fabricPatternId(fabric.id);
+  const patternId = fabricPatternId(`${fabric.id}-${useId()}`);
 
   return (
     <svg
