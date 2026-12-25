@@ -14,7 +14,7 @@ import { PatternDetailPage } from "../pages/PatternDetailPage";
 import { PatternsPage } from "../pages/PatternsPage";
 import { PlanPage } from "../pages/PlanPage";
 import { ProjectPage } from "../pages/ProjectPage";
-import { SewingPage } from "../pages/SewingPage";
+import { FancySewingPage } from "./FancySewingPage";
 import { useStore } from "../store";
 
 const LINKS = [
@@ -119,13 +119,19 @@ export default function FancyApp() {
           className={
             location.pathname === "/board" || location.pathname === "/plan" ? "main wide" : "main"
           }
-          initial={reduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={
+            reduced
+              ? false
+              : location.pathname === "/"
+                ? { opacity: 0 }
+                : { opacity: 0, y: 14 }
+          }
+          animate={location.pathname === "/" ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={reduced ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
           <Routes location={location}>
-            <Route path="/" element={<SewingPage />} />
+            <Route path="/" element={<FancySewingPage />} />
             <Route path="/board" element={<BoardPage />} />
             <Route path="/plan" element={<PlanPage />} />
             <Route path="/patterns" element={<PatternsPage />} />
