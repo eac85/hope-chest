@@ -81,7 +81,20 @@ export default function FancyApp() {
             rotationRange={[0, 0, 2]}
             className="brand-float"
           >
-            <span className="fancy-mark" aria-hidden="true" />
+            <svg className="fancy-mark" viewBox="0 0 36 32" aria-hidden="true">
+              <rect x="3" y="4" width="30" height="11" rx="4" fill="#4a2e28" />
+              <rect x="7" y="6.5" width="3.2" height="1.6" rx="0.8" fill="#c99a4e" />
+              <rect x="25.8" y="6.5" width="3.2" height="1.6" rx="0.8" fill="#c99a4e" />
+              <rect x="3" y="13" width="30" height="15" rx="3" fill="#7e3b36" />
+              <rect x="6.5" y="18.5" width="6.5" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
+              <rect x="14.7" y="18.5" width="6.6" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
+              <rect x="23" y="18.5" width="6.5" height="6.5" rx="1.2" fill="#6a312e" stroke="#c99a4e" strokeWidth="0.7" />
+              <rect x="14.2" y="10.5" width="7.6" height="9.2" rx="3.6" fill="#c99a4e" />
+              <circle cx="18" cy="14.2" r="1.15" fill="#4a2e28" />
+              <rect x="17.35" y="14.8" width="1.3" height="2.3" rx="0.6" fill="#4a2e28" />
+              <rect x="7" y="27.2" width="4.2" height="2.4" rx="1" fill="#4a2e28" />
+              <rect x="24.8" y="27.2" width="4.2" height="2.4" rx="1" fill="#4a2e28" />
+            </svg>
           </Float>
           <span className="fancy-word">Hope Chest</span>
         </NavLink>

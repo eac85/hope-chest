@@ -95,11 +95,9 @@ html.fancy-look button {
 
 .fancy-mark {
   display: block;
-  width: 34px;
-  height: 34px;
-  border-radius: 12px;
-  background: #c99a4e;
-  box-shadow: 0 0 18px #c99a4e55;
+  width: 36px;
+  height: 32px;
+  overflow: visible;
 }
 
 .fancy-word {
@@ -918,8 +916,8 @@ html.fancy-look [data-slot="select-item"] {
   }
 
   .fancy-mark {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 28px;
   }
 }
 
